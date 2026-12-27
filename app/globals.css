@@ -89,6 +89,22 @@ body {
   );
 }
 
+/* Vertical streaks in a repeating tile; one loop moves it by one tile. */
+@utility rain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='480' stroke='%23f7edf3' stroke-width='1'%3E%3Cpath d='M22 40v46M96 210v62M151 96v38M203 330v54M262 18v60M318 254v44M58 392v50M233 168v36M338 420v40M125 440v30' opacity='.55'/%3E%3C/svg%3E");
+  background-size: 360px 480px;
+  animation: rain 0.9s linear infinite;
+}
+
+@keyframes rain {
+  from {
+    transform: translate3d(0, -480px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

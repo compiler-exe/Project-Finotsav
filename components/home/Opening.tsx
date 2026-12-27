@@ -1,4 +1,5 @@
 import cityArt from "@/public/images/city-art.png";
+import { CutAction } from "../CutAction";
 import { TintedArt } from "../TintedArt";
 
 export function Opening() {
@@ -20,20 +21,12 @@ export function Opening() {
           TRADE THE FUTURE. HACK THE MARKET.
         </p>
         <div className="mt-8 flex flex-col items-start gap-4 text-[20px] font-bold sm:flex-row sm:gap-6 md:text-[26px]">
-          <a
-            href="#events"
-            className="cut-corner-[20px] bg-lime px-7 py-[19px] text-ink transition-colors hover:bg-paper focus-visible:-outline-offset-6 focus-visible:outline-ink"
-          >
+          <CutAction href="#events" variant="solid">
             SEE THE EVENTS
-          </a>
-          <a
-            href="#contact"
-            className="group cut-corner-[20px] bg-pink p-[3px] focus-visible:-outline-offset-6"
-          >
-            <span className="cut-corner-[19px] block bg-ink px-[25px] py-4 text-pink transition-colors group-hover:text-paper">
-              BECOME A SPONSOR
-            </span>
-          </a>
+          </CutAction>
+          <CutAction href="#contact" variant="outline">
+            BECOME A SPONSOR
+          </CutAction>
         </div>
       </div>
       <div className="bg-pink text-[20px] font-bold text-ink [--step-at:220px] md:text-[28px] lg:stepped-band lg:text-[clamp(1.25rem,1.95vw,1.75rem)]">
