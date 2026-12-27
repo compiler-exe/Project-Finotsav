@@ -9,6 +9,7 @@ const OUT = new URL("../screenshots/", import.meta.url).pathname;
 
 const PAGES = {
   home: "/",
+  events: "/events",
   timeline: "/timeline",
   about: "/about",
   gallery: "/gallery",

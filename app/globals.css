@@ -113,11 +113,17 @@ body {
   }
 }
 
-/* The opening of the home page, played once as it loads. */
-.city-drift {
-  animation: city-drift 24s ease-in-out infinite alternate;
+/* The city on the home page can be dragged while it is running. */
+.landing[data-live] {
+  cursor: grab;
+  user-select: none;
+
+  &[data-dragging] {
+    cursor: grabbing;
+  }
 }
 
+/* The opening of the home page, played once as it loads. */
 /* The city switches on like an old screen: a bright line, then the picture. */
 .power-on {
   animation: power-on 650ms cubic-bezier(0.7, 0, 0.2, 1) 100ms backwards;
@@ -333,12 +339,11 @@ body {
   display: contents;
 }
 
-/* A trading screen, mounted on the wall. */
-.poster {
+/* A dark screen with a glowing frame, coloured by --accent. */
+.terminal-screen {
   --round: 8px;
   --glow: color-mix(in srgb, var(--accent) 38%, transparent);
   position: relative;
-  order: var(--order);
   border: 2px solid var(--accent);
   border-radius: var(--round) var(--round) 28px var(--round);
   corner-shape: round round bevel round;
@@ -351,11 +356,6 @@ body {
   box-shadow:
     0 0 26px var(--glow),
     0 26px 30px -10px rgb(0 0 0 / 0.8);
-  animation: screen-on 520ms cubic-bezier(0.7, 0, 0.2, 1)
-    calc(250ms + var(--order) * 120ms) backwards;
-  transition:
-    transform 450ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 450ms;
 
   /* Scanlines and a reflection on the glass. */
   &::after {
@@ -374,6 +374,21 @@ body {
       repeating-linear-gradient(rgb(0 0 0 / 0.2) 0 1px, transparent 1px 3px);
     pointer-events: none;
   }
+}
+
+.terminal-bar {
+  border-radius: calc(var(--round) - 3px) calc(var(--round) - 3px) 0 0;
+  background: var(--accent);
+}
+
+/* A tier's screen on the sponsors wall. */
+.poster {
+  order: var(--order);
+  animation: screen-on 520ms cubic-bezier(0.7, 0, 0.2, 1)
+    calc(250ms + var(--order) * 120ms) backwards;
+  transition:
+    transform 450ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 450ms;
 
   &:focus-visible {
     outline-color: var(--color-paper);
@@ -393,11 +408,6 @@ body {
     transform: scale(0.98);
     transition-duration: 90ms;
   }
-}
-
-.poster-bar {
-  border-radius: calc(var(--round) - 3px) calc(var(--round) - 3px) 0 0;
-  background: var(--accent);
 }
 
 .poster-price {
@@ -684,12 +694,6 @@ body {
   &[data-reveal="stack"] .stack-block {
     animation: stack 260ms cubic-bezier(0.2, 1.4, 0.4, 1)
       calc(var(--delay) + var(--block) * 90ms) backwards;
-  }
-}
-
-@keyframes city-drift {
-  to {
-    transform: scale(1.07) translate(-1%, -1%);
   }
 }
 

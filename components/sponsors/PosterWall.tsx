@@ -103,10 +103,10 @@ function Poster({ tier, rank, accent, look }: PosterProps) {
     <a
       href={`#${tierId(name)}`}
       style={inOrder(rank)}
-      className={`poster flex min-w-0 flex-col ${accent} ${look}`}
+      className={`terminal-screen poster flex min-w-0 flex-col ${accent} ${look}`}
     >
       <span
-        className={`poster-bar flex justify-between leading-none font-bold text-ink ${
+        className={`terminal-bar flex justify-between leading-none font-bold text-ink ${
           size === "small" ? "px-2 py-1.5 lg:px-3" : "px-3 py-2 lg:px-4"
         } ${nameSizes[size]}`}
       >

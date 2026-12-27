@@ -118,7 +118,7 @@ export function FlyThrough({
             <CutAction variant="outline" onClick={goToStart}>
               Start over
             </CutAction>
-            <CutAction variant="solid" href="/#events">
+            <CutAction variant="solid" href="/events">
               See the events
             </CutAction>
           </div>

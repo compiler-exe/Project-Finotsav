@@ -1,20 +1,13 @@
 import { events, type FestEvent } from "@/content/home";
-import { inOrder } from "./order";
-import { SectionHeading } from "./SectionHeading";
+import { inOrder } from "../home/order";
 
-export function Events() {
+export function EventCards() {
   return (
-    <section
-      id="events"
-      className="page-width flex flex-col gap-8 py-16 md:gap-10 md:py-[100px]"
-    >
-      <SectionHeading>Pick a file</SectionHeading>
-      <ul className="grid gap-6 lg:grid-cols-3">
-        {events.map((event, index) => (
-          <EventCard key={event.code} {...event} order={index} />
-        ))}
-      </ul>
-    </section>
+    <ul className="page-width grid gap-6 pb-20 lg:grid-cols-3 md:pb-[120px]">
+      {events.map((event, index) => (
+        <EventCard key={event.code} {...event} order={index} />
+      ))}
+    </ul>
   );
 }
 
@@ -31,11 +24,13 @@ function EventCard({
 }: EventCardProps) {
   return (
     <li
+      // Already "shown", so the cards are dealt as the page opens.
       data-reveal="deal"
+      data-shown="yes"
       style={inOrder(order)}
       className={`card-artifact relative cut-corner-[56px] flex flex-col px-6 pt-6 pb-8 font-bold text-ink md:px-[30px] lg:min-h-[624px] lg:pb-12 ${colour}`}
     >
-      <h3>
+      <h2>
         <span className="block font-heading text-[42px] font-extrabold md:text-[56px]">
           {code}
         </span>
@@ -44,7 +39,7 @@ function EventCard({
           <br />
           {name[1]}
         </span>
-      </h3>
+      </h2>
       <div className="mt-12 text-[20px] leading-[1.55] md:text-[26px] lg:mt-auto lg:text-[clamp(1.125rem,1.8vw,1.625rem)]">
         <p>{team}</p>
         <p>{entry}</p>
