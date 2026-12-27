@@ -20,7 +20,7 @@ export function SiteHeader() {
           <NavLink href="/timeline">Timeline</NavLink>
           <NavLink href="/gallery">Gallery</NavLink>
           <NavLink href="/about">About us</NavLink>
-          <NavLink href="/#sponsors">Sponsors</NavLink>
+          <NavLink href="/sponsors">Sponsors</NavLink>
         </nav>
       </div>
     </header>

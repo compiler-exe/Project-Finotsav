@@ -12,6 +12,7 @@ const PAGES = {
   timeline: "/timeline",
   about: "/about",
   gallery: "/gallery",
+  sponsors: "/sponsors",
   terms: "/terms",
   privacy: "/privacy",
 };
