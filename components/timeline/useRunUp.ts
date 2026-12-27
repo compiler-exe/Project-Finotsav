@@ -1,10 +1,19 @@
-import { useEffect, useRef, useState } from "react";
-import { CHART, RUN_MS, cameraShots, points } from "./runUpTiming";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  cameraShots,
+  CHART,
+  climberStops,
+  points,
+  RUN_MS,
+} from "./runUpTiming";
 
-export type RunState = "finished" | "waiting" | "playing";
+/** "still" is before, or without, any animation. */
+export type RunState = "still" | "playing" | "finished";
 
-/** Matches the easing of the climbing line, so the camera stays with it. */
+/** Matches the pace of the climb, so the camera stays with it. */
 const EASING = "cubic-bezier(0.45, 0, 0.55, 1)";
+/** Lets the page settle before the climb begins. */
+const START_DELAY_MS = 250;
 const CHART_ZOOM = 2.6;
 const LIST_ZOOM = 1.4;
 /** The background zooms less than the chart, which gives a sense of depth. */
@@ -65,61 +74,75 @@ const createCamera = (
     transform: `scale(${scaleAt(zoom, BACKDROP_ZOOM)})`,
   }));
 
+  const climberFrames = climberStops.map(({ at, x, y }) => ({
+    offset: at / RUN_MS,
+    transform: `translate(${x}px, ${y}px)`,
+  }));
+
   const chartShot = chart.animate(chartFrames, RUN_MS);
-  const shots = [chartShot, backdrop.animate(backdropFrames, RUN_MS)];
+  const climb = chart
+    .querySelector(".run-head")
+    ?.animate(climberFrames, RUN_MS);
+  const shots = [
+    chartShot,
+    backdrop.animate(backdropFrames, RUN_MS),
+    ...(climb ? [climb] : []),
+  ];
   return {
     onFinish: (callback: () => void) => {
       chartShot.onfinish = callback;
     },
-    pause: () => shots.forEach((shot) => shot.pause()),
     cancel: () => shots.forEach((shot) => shot.cancel()),
   };
 };
 
-/** Plays the climb once, when most of the section is on screen. */
+/** Plays the climb when the page opens, then again on request. */
 export function useRunUp() {
   const sectionRef = useRef<HTMLElement>(null);
   const chartRef = useRef<HTMLDivElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLSpanElement>(null);
+  const cameraRef = useRef<ReturnType<typeof createCamera>>(null);
   const hasPlayed = useRef(false);
-  const [state, setState] = useState<RunState>("finished");
+  const [state, setState] = useState<RunState>("still");
+
+  const play = useCallback(() => {
+    if (!sectionRef.current || !chartRef.current || !backdropRef.current) {
+      return;
+    }
+    // Measured afresh each time, in case the window has changed size.
+    cameraRef.current?.cancel();
+    const camera = createCamera(
+      sectionRef.current,
+      chartRef.current,
+      backdropRef.current,
+    );
+    cameraRef.current = camera;
+    hasPlayed.current = false;
+    setState("playing");
+    camera.onFinish(() => {
+      hasPlayed.current = true;
+      setState("finished");
+    });
+  }, []);
+
+  const replay = () => {
+    if (state !== "finished") return;
+    sectionRef.current?.scrollIntoView({ behavior: "smooth" });
+    play();
+  };
 
   useEffect(() => {
-    const section = sectionRef.current;
-    const chart = chartRef.current;
-    const backdrop = backdropRef.current;
-    const trigger = triggerRef.current;
     const isMotionReduced = matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    if (!section || !chart || !backdrop || !trigger) return;
     if (hasPlayed.current || isMotionReduced) return;
 
-    let camera: ReturnType<typeof createCamera> | undefined;
-
-    const observer = new IntersectionObserver(([entry]) => {
-      // Measure afresh each time, in case the window has changed size.
-      camera?.cancel();
-      camera = createCamera(section, chart, backdrop);
-      if (!entry.isIntersecting) {
-        camera.pause();
-        setState("waiting");
-        return;
-      }
-      observer.disconnect();
-      setState("playing");
-      camera.onFinish(() => {
-        hasPlayed.current = true;
-        setState("finished");
-      });
-    });
-    observer.observe(trigger);
+    const timer = setTimeout(play, START_DELAY_MS);
     return () => {
-      observer.disconnect();
-      camera?.cancel();
+      clearTimeout(timer);
+      cameraRef.current?.cancel();
     };
-  }, []);
+  }, [play]);
 
-  return { sectionRef, chartRef, backdropRef, triggerRef, state };
+  return { sectionRef, chartRef, backdropRef, state, replay };
 }

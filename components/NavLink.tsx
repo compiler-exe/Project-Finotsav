@@ -15,7 +15,7 @@ export function NavLink({ href, children }: NavLinkProps) {
     <Link
       href={href}
       aria-current={isCurrent ? "page" : undefined}
-      className={`py-2 whitespace-nowrap transition-colors hover:text-lime ${
+      className={`jolt py-2 whitespace-nowrap transition-colors hover:text-lime ${
         isCurrent ? "text-lime" : "text-paper"
       }`}
     >

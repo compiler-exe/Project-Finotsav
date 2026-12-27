@@ -3,6 +3,7 @@
 import { type CSSProperties, type Ref, useImperativeHandle, useRef } from "react";
 import { gallerySlots } from "@/content/gallery";
 import { CutAction } from "../CutAction";
+import { GlitchText } from "../GlitchText";
 import { Backdrop } from "./Backdrop";
 import { PERSPECTIVE, totalSteps } from "./flight";
 import { PhotoCard } from "./PhotoCard";
@@ -67,7 +68,7 @@ export function FlyThrough({
           className="page-width absolute inset-x-0 top-[24svh] md:top-[34svh]"
         >
           <h1 className="font-heading text-[clamp(2.5rem,8vw,7rem)] font-extrabold md:-ml-1">
-            {title}
+            <GlitchText>{title}</GlitchText>
           </h1>
           <p className="mt-3 max-w-[480px] text-[18px] md:text-[22px]">
             {intro}

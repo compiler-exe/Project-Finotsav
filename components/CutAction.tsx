@@ -7,9 +7,9 @@ type CutActionProps = {
 
 const outerClasses = {
   solid:
-    "cut-corner-[20px] bg-lime px-7 py-[19px] text-ink transition-colors hover:bg-paper focus-visible:-outline-offset-6 focus-visible:outline-ink",
+    "jolt cut-corner-[20px] bg-lime px-7 py-[19px] text-ink transition-colors hover:bg-paper focus-visible:-outline-offset-6 focus-visible:outline-ink",
   outline:
-    "group cut-corner-[20px] bg-pink p-[3px] focus-visible:-outline-offset-6",
+    "jolt group cut-corner-[20px] bg-pink p-[3px] focus-visible:-outline-offset-6",
 };
 
 /** The large call-to-action with a clipped corner, as a link or a button. */

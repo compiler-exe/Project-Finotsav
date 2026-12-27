@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { contacts } from "@/content/home";
 import groupPhoto from "@/public/images/about/group-photo.png";
+import { inOrder } from "./order";
 import { SectionHeading } from "./SectionHeading";
 
 export function Contact() {
@@ -10,9 +11,11 @@ export function Contact() {
         <SectionHeading>Get in touch</SectionHeading>
         <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-11">
           <ul className="flex flex-col gap-5">
-            {contacts.map(({ name, role, phone }) => (
+            {contacts.map(({ name, role, phone }, index) => (
               <li
                 key={name}
+                data-reveal="slide"
+                style={inOrder(index)}
                 className="cut-corner-[34px] flex flex-wrap items-center justify-between gap-x-6 gap-y-2 bg-wine px-6 py-5 md:px-[30px] lg:h-[134px]"
               >
                 <div>
@@ -33,6 +36,7 @@ export function Contact() {
             ))}
           </ul>
           <Image
+            data-reveal="wipe"
             src={groupPhoto}
             alt="Finance Club members together in a classroom"
             sizes="(min-width: 1024px) 600px, 100vw"

@@ -32,31 +32,52 @@ export const events: FestEvent[] = [
   },
 ];
 
-/** Positions are the marker centres on the run-up chart, in percent. */
+/**
+ * `x` is how far along the run-up chart a date sits, in percent. Its text sits
+ * `gap` chart units above the marker and starts or ends level with it.
+ */
 export const milestones = [
-  { date: "10 Dec", label: "Sign-up opens", x: 1.81, y: 85.71, side: "below" },
+  {
+    date: "10 Dec",
+    label: "Sign-up opens",
+    x: 1.81,
+    align: "start",
+    gap: 28,
+  },
   {
     date: "28 Dec",
     label: "Closes, quiz opens",
     x: 34.54,
-    y: 74.29,
-    side: "below",
+    align: "end",
+    gap: 14,
   },
   {
     date: "3–4 Jan",
     label: "Results, Round 2",
     x: 45.45,
-    y: 63.43,
-    side: "above",
+    align: "end",
+    gap: 32,
   },
-  { date: "10 Jan", label: "Submit", x: 58.18, y: 51.43, side: "below" },
-  { date: "15 Jan", label: "Final results", x: 67.28, y: 38.57, side: "above" },
+  {
+    date: "10 Jan",
+    label: "Submit",
+    x: 58.18,
+    align: "end",
+    gap: 14,
+  },
+  {
+    date: "15 Jan",
+    label: "Final results",
+    x: 67.28,
+    align: "end",
+    gap: 26,
+  },
   {
     date: "30–31 Jan",
     label: "Fest weekend",
     x: 94.56,
-    y: 17.14,
-    side: "above",
+    align: "end",
+    gap: 24,
   },
 ] as const;
 

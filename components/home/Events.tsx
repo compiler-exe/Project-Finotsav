@@ -1,4 +1,5 @@
 import { events, type FestEvent } from "@/content/home";
+import { inOrder } from "./order";
 import { SectionHeading } from "./SectionHeading";
 
 export function Events() {
@@ -9,18 +10,30 @@ export function Events() {
     >
       <SectionHeading>Pick a file</SectionHeading>
       <ul className="grid gap-6 lg:grid-cols-3">
-        {events.map((event) => (
-          <EventCard key={event.code} {...event} />
+        {events.map((event, index) => (
+          <EventCard key={event.code} {...event} order={index} />
         ))}
       </ul>
     </section>
   );
 }
 
-function EventCard({ code, colour, name, team, entry, href }: FestEvent) {
+type EventCardProps = FestEvent & { order: number };
+
+function EventCard({
+  code,
+  colour,
+  name,
+  team,
+  entry,
+  href,
+  order,
+}: EventCardProps) {
   return (
     <li
-      className={`cut-corner-[56px] flex flex-col px-6 pt-6 pb-8 font-bold text-ink md:px-[30px] lg:min-h-[624px] lg:pb-12 ${colour}`}
+      data-reveal="deal"
+      style={inOrder(order)}
+      className={`card-artifact relative cut-corner-[56px] flex flex-col px-6 pt-6 pb-8 font-bold text-ink md:px-[30px] lg:min-h-[624px] lg:pb-12 ${colour}`}
     >
       <h3>
         <span className="block font-heading text-[42px] font-extrabold md:text-[56px]">

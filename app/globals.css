@@ -89,6 +89,14 @@ body {
   );
 }
 
+/* A soft dark edge that lifts text off a busy picture. */
+@utility text-glow-ink {
+  text-shadow:
+    0 0 3px var(--color-ink),
+    0 0 10px var(--color-ink),
+    0 0 22px var(--color-ink);
+}
+
 /* Vertical streaks in a repeating tile; one loop moves it by one tile. */
 @utility rain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='480' stroke='%23f7edf3' stroke-width='1'%3E%3Cpath d='M22 40v46M96 210v62M151 96v38M203 330v54M262 18v60M318 254v44M58 392v50M233 168v36M338 420v40M125 440v30' opacity='.55'/%3E%3C/svg%3E");
@@ -105,20 +113,407 @@ body {
   }
 }
 
-/*
- * The run-up chart. Everything is drawn in its finished state by default.
- * "waiting" hides it until it scrolls into view and "playing" runs the climb,
- * so it is still complete without JavaScript or with reduced motion.
- */
-[data-run="waiting"] {
-  & .run-line,
-  & .run-bar,
-  & .run-marker,
-  & .run-trail {
-    visibility: hidden;
+/* The opening of the home page, played once as it loads. */
+.city-drift {
+  animation: city-drift 24s ease-in-out infinite alternate;
+}
+
+/* The city switches on like an old screen: a bright line, then the picture. */
+.power-on {
+  animation: power-on 650ms cubic-bezier(0.7, 0, 0.2, 1) 100ms backwards;
+}
+
+.city-tear {
+  animation:
+    city-tear 700ms step-end 700ms,
+    city-tear 700ms step-end 6s;
+  opacity: 0;
+}
+
+.opening-title {
+  animation:
+    title-in 600ms step-end 650ms backwards,
+    title-shadow 350ms cubic-bezier(0.2, 1.6, 0.4, 1) 1250ms backwards;
+}
+
+.opening-rise {
+  animation: rise 500ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay) backwards;
+}
+
+.opening-band {
+  animation: band-up 500ms cubic-bezier(0.2, 0.8, 0.2, 1) 1500ms backwards;
+}
+
+/* Text that splits into slices of lime and blue. Used through GlitchText. */
+.glitch {
+  position: relative;
+  display: inline-block;
+  white-space: pre-line;
+
+  &::before,
+  &::after {
+    content: attr(data-text);
+    content: attr(data-text) / "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    text-shadow: none;
+    animation: glitch-slices 6.5s step-end 1.5s infinite;
   }
-  & .run-label {
-    opacity: 0.25;
+  &::before {
+    color: var(--color-lime);
+    --slip: -0.07em;
+  }
+  &::after {
+    color: var(--color-blue);
+    --slip: 0.07em;
+    animation-name: glitch-slices-low;
+  }
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    rgb(0 0 0 / 0.22) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+/* Thin broken blocks that blink into place for a moment. */
+.artifacts {
+  --block: linear-gradient(currentColor, currentColor) no-repeat;
+  background:
+    var(--block) 12% 22% / 130px 5px,
+    var(--block) 68% 31% / 220px 3px,
+    var(--block) 88% 64% / 90px 12px,
+    var(--block) 41% 78% / 170px 4px,
+    var(--block) 57% 12% / 46px 9px;
+  color: var(--color-lime);
+  opacity: 0;
+  animation: artifacts 7s step-end 800ms infinite;
+}
+
+/* A short sideways jolt on hover and keyboard focus. */
+@media (hover: hover) {
+  .jolt:hover {
+    animation: jolt 240ms step-end;
+  }
+}
+.jolt:focus-visible {
+  animation: jolt 240ms step-end;
+}
+
+/* A bright band that skips down the card. Each card takes its turn. */
+.card-artifact::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10px;
+  background: var(--color-paper);
+  opacity: 0;
+  pointer-events: none;
+  animation: card-artifact 7.5s step-end calc(1.2s + var(--order, 0) * 1.7s)
+    infinite;
+}
+
+@keyframes glitch-slices {
+  0%,
+  6%,
+  100% {
+    opacity: 0;
+  }
+  0.1% {
+    opacity: 1;
+    clip-path: inset(14% -5% 66% -5%);
+    transform: translateX(var(--slip));
+  }
+  1.6% {
+    opacity: 1;
+    clip-path: inset(64% -5% 18% -5%);
+    transform: translateX(calc(var(--slip) * -1.4));
+  }
+  3.2% {
+    opacity: 0;
+  }
+  4.4% {
+    opacity: 1;
+    clip-path: inset(40% -5% 46% -5%);
+    transform: translateX(calc(var(--slip) * 2));
+  }
+}
+
+@keyframes glitch-slices-low {
+  0%,
+  6%,
+  100% {
+    opacity: 0;
+  }
+  0.1% {
+    opacity: 1;
+    clip-path: inset(52% -5% 28% -5%);
+    transform: translateX(var(--slip));
+  }
+  1.6% {
+    opacity: 1;
+    clip-path: inset(22% -5% 62% -5%);
+    transform: translateX(calc(var(--slip) * 1.6));
+  }
+  3.2% {
+    opacity: 0;
+  }
+  4.4% {
+    opacity: 1;
+    clip-path: inset(74% -5% 10% -5%);
+    transform: translateX(calc(var(--slip) * -1.2));
+  }
+}
+
+@keyframes artifacts {
+  0% {
+    opacity: 0.75;
+    transform: none;
+  }
+  2% {
+    opacity: 0.6;
+    transform: translate(-6%, 9%);
+  }
+  4% {
+    opacity: 0;
+  }
+  55% {
+    opacity: 0.5;
+    transform: translate(5%, -7%);
+  }
+  57%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes jolt {
+  0% {
+    transform: translateX(-4px) skewX(-8deg);
+  }
+  35% {
+    transform: translateX(4px);
+  }
+  70% {
+    transform: translateX(-2px) skewX(4deg);
+  }
+}
+
+@keyframes card-artifact {
+  0% {
+    opacity: 0.55;
+    transform: translateY(90px);
+  }
+  1.5% {
+    opacity: 0.4;
+    transform: translateY(230px) scaleY(2.4);
+  }
+  3% {
+    opacity: 0.5;
+    transform: translateY(170px) scaleY(0.5);
+  }
+  4.5%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/*
+ * Scroll animations for the home page. RevealOnScroll marks elements that are
+ * still off screen "no", then "yes" once they come into view.
+ */
+[data-shown="no"] {
+  opacity: 0;
+}
+
+[data-shown="yes"] {
+  --delay: calc(var(--order, 0) * 110ms);
+
+  &[data-reveal="wipe"] {
+    animation: wipe 700ms cubic-bezier(0.7, 0, 0.2, 1) backwards;
+  }
+  &[data-reveal="glitch"] {
+    animation: title-in 500ms step-end backwards;
+  }
+  &[data-reveal="rise"] {
+    animation: rise 500ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  &[data-reveal="slide"] {
+    animation: slide 500ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay) backwards;
+  }
+  &[data-reveal="deal"] {
+    animation: deal 700ms cubic-bezier(0.2, 1.1, 0.3, 1) var(--delay) backwards;
+  }
+  &[data-reveal="stamp"] {
+    animation: stamp 420ms cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  }
+  &[data-reveal="swoop"] {
+    animation: swoop 900ms cubic-bezier(0.2, 0.9, 0.3, 1) 150ms backwards;
+  }
+  &[data-reveal="stack"] .stack-block {
+    animation: stack 260ms cubic-bezier(0.2, 1.4, 0.4, 1)
+      calc(var(--delay) + var(--block) * 90ms) backwards;
+  }
+}
+
+@keyframes city-drift {
+  to {
+    transform: scale(1.07) translate(-1%, -1%);
+  }
+}
+
+@keyframes power-on {
+  0% {
+    clip-path: inset(50% 48% 49.7% 48%);
+  }
+  45% {
+    clip-path: inset(49.8% 0 49.8% 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes city-tear {
+  0% {
+    opacity: 1;
+    clip-path: inset(18% 0 70% 0);
+    transform: translateX(-4%);
+  }
+  18% {
+    opacity: 1;
+    clip-path: inset(56% 0 36% 0);
+    transform: translateX(5%);
+  }
+  36% {
+    opacity: 1;
+    clip-path: inset(34% 0 61% 0);
+    transform: translateX(-7%);
+  }
+  54% {
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+    clip-path: inset(74% 0 14% 0);
+    transform: translateX(3%);
+  }
+  88%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes title-in {
+  0% {
+    clip-path: inset(62% -5% 12% -5%);
+    transform: translateX(-9%);
+  }
+  20% {
+    clip-path: inset(8% -5% 58% -5%);
+    transform: translateX(6%) skewX(-12deg);
+  }
+  40% {
+    clip-path: inset(38% -5% 30% -5%);
+    transform: translateX(-3%);
+  }
+  60% {
+    clip-path: inset(-10% -5% 40% -5%);
+    transform: translateX(2%);
+  }
+  80% {
+    clip-path: inset(-10% -5% -10% -5%);
+    transform: translateX(-1%) skewX(6deg);
+  }
+  100% {
+    clip-path: inset(-10% -5% -10% -5%);
+    transform: none;
+  }
+}
+
+@keyframes title-shadow {
+  from {
+    text-shadow: 0 0 0 var(--color-pink);
+  }
+}
+
+@keyframes band-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+}
+
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(140px) rotate(-7deg);
+  }
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.7) rotate(-5deg);
+  }
+}
+
+@keyframes swoop {
+  from {
+    opacity: 0;
+    transform: translate(45%, -30%) rotate(28deg);
+  }
+}
+
+@keyframes stack {
+  from {
+    opacity: 0;
+    transform: translateY(-36px);
+  }
+}
+
+/*
+ * The run-up chart. It is drawn complete, and "playing" runs the climb. Before
+ * that it is held back briefly, so the finished chart does not flash up first.
+ * The hold ends by itself, in case the script never starts.
+ */
+@media (scripting: enabled) {
+  [data-run="still"] {
+    animation: run-hold 4s step-end;
+  }
+}
+
+@keyframes run-hold {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
@@ -127,60 +522,39 @@ body {
   opacity: 0;
 }
 
-.run-bar,
+.run-candle,
 .run-marker,
 .run-ping {
   transform-box: fill-box;
+}
+
+.run-marker,
+.run-ping {
   transform-origin: center;
 }
 
 [data-run="playing"] {
-  & .run-line,
-  & .run-head,
-  & .run-trail {
-    animation: var(--duration) cubic-bezier(0.45, 0, 0.55, 1) var(--at) backwards;
-  }
-  & .run-line {
-    animation-name: run-line;
-  }
   & .run-head {
-    animation-name: run-head;
-    animation-fill-mode: none;
+    opacity: 1;
   }
   & .run-trail {
-    animation-name: run-trail;
+    animation: run-trail var(--duration) cubic-bezier(0.45, 0, 0.55, 1)
+      var(--at) backwards;
   }
-  & .run-bar {
-    animation: run-bar 420ms cubic-bezier(0.2, 1.4, 0.4, 1) var(--at) backwards;
+  & .run-candle {
+    animation: run-candle 220ms cubic-bezier(0.2, 1.4, 0.4, 1) var(--at) backwards;
   }
   & .run-marker {
-    animation: run-marker 320ms cubic-bezier(0.2, 1.6, 0.4, 1) var(--at)
+    animation: run-marker 220ms cubic-bezier(0.2, 1.6, 0.4, 1) var(--at)
       backwards;
   }
   & .run-ping {
-    animation: run-ping 700ms ease-out var(--at);
+    animation: run-ping 500ms ease-out var(--at);
   }
   & .run-label {
     animation:
       run-light 120ms ease-out var(--at) backwards,
-      run-shake 450ms linear var(--at);
-  }
-}
-
-@keyframes run-line {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
-@keyframes run-head {
-  from {
-    opacity: 1;
-    transform: translate(0, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate(var(--dx), var(--dy));
+      run-shake 280ms linear var(--at);
   }
 }
 
@@ -190,7 +564,7 @@ body {
   }
 }
 
-@keyframes run-bar {
+@keyframes run-candle {
   from {
     transform: scaleY(0);
   }

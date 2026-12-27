@@ -14,9 +14,10 @@ export function SiteHeader() {
         {/* The desktop columns reproduce the uneven link spacing in Figma. */}
         <nav
           aria-label="Main"
-          className="flex justify-between text-[16px] font-bold md:gap-10 md:text-[18px] xl:grid xl:grid-cols-[98px_102px_112px_80px] xl:gap-0"
+          className="flex flex-wrap justify-between gap-x-2 text-[14px] font-bold min-[390px]:text-[15px] md:gap-8 md:text-[18px] xl:grid xl:grid-cols-[98px_116px_102px_112px_80px] xl:gap-0"
         >
           <NavLink href="/#events">Events</NavLink>
+          <NavLink href="/timeline">Timeline</NavLink>
           <NavLink href="/gallery">Gallery</NavLink>
           <NavLink href="/about">About us</NavLink>
           <NavLink href="/#sponsors">Sponsors</NavLink>

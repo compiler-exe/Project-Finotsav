@@ -1,11 +1,22 @@
 import type { CSSProperties, Ref } from "react";
 import { milestones } from "@/content/home";
 import { RunUpChart } from "./RunUpChart";
-import { arrivals, legs } from "./runUpTiming";
+import { arrivals, CHART, legs, points } from "./runUpTiming";
 import type { RunState } from "./useRunUp";
 
-/** Gap between a marker's centre and its label, as a share of chart height. */
-const LABEL_GAP = 3.4;
+const acrossChart = (units: number) => `${(units / CHART.width) * 100}%`;
+
+const placeLabel = (index: number) => {
+  const { align, gap } = milestones[index];
+  const x = points[index].x - CHART.left;
+  const bottom = CHART.top + CHART.height - points[index].y + gap;
+  return {
+    "--left": align === "start" ? acrossChart(x) : "auto",
+    "--right": align === "end" ? acrossChart(CHART.width - x) : "auto",
+    "--bottom": `${(bottom / CHART.height) * 100}%`,
+  };
+};
+
 type RunUpProps = { state: RunState; ref: Ref<HTMLDivElement> };
 
 /** The run-up as a climbing chart, or as a vertical list on phones. */
@@ -18,7 +29,7 @@ export function RunUp({ state, ref }: RunUpProps) {
     >
       <RunUpChart className="hidden lg:block" />
       <ol className="ml-2 flex flex-col lg:contents">
-        {milestones.map(({ date, label, x, y, side }, index) => {
+        {milestones.map(({ date, label, align }, index) => {
           const isLast = index === milestones.length - 1;
           return (
             <li
@@ -26,28 +37,23 @@ export function RunUp({ state, ref }: RunUpProps) {
               style={
                 {
                   "--at": `${arrivals[index]}ms`,
-                  "--left": side === "below" ? `${x}%` : "auto",
-                  // Right-hand labels end level with the marker's outer edge.
-                  "--right": side === "above" ? `${99.1 - x}%` : "auto",
-                  "--top": side === "below" ? `${y + LABEL_GAP}%` : "auto",
-                  "--bottom":
-                    side === "above" ? `${100 - y + LABEL_GAP}%` : "auto",
+                  ...placeLabel(index),
                 } as CSSProperties
               }
-              className={`relative pl-8 lg:absolute lg:top-(--top) lg:right-(--right) lg:bottom-(--bottom) lg:left-(--left) lg:p-0 ${
+              className={`relative pl-8 lg:absolute lg:right-(--right) lg:bottom-(--bottom) lg:left-(--left) lg:p-0 ${
                 isLast ? "" : "pb-7"
-              } ${side === "above" ? "lg:text-right" : ""}`}
+              } ${align === "end" ? "lg:text-right" : ""}`}
             >
               <PhoneTrail index={index} />
-              <div className="run-label">
+              <div className="run-label text-glow-ink">
                 <h3
-                  className={`text-[24px] font-bold lg:text-[2.26cqw] ${
+                  className={`text-[28px] leading-[1.15] font-bold lg:text-[2.75cqw] ${
                     isLast ? "text-lime" : "text-pink"
                   }`}
                 >
                   {date}
                 </h3>
-                <p className="text-[20px] text-lilac lg:-mt-[0.35cqw] lg:text-[1.96cqw]">
+                <p className="text-[20px] leading-[1.2] font-bold text-paper lg:text-[2cqw]">
                   {label}
                 </p>
               </div>
@@ -59,7 +65,7 @@ export function RunUp({ state, ref }: RunUpProps) {
   );
 }
 
-/** On phones: a date's marker and the line down to the next date. */
+/** On phones: a date's candle and the line down to the next date. */
 function PhoneTrail({ index }: { index: number }) {
   const leg = legs.at(index);
   return (
@@ -75,8 +81,11 @@ function PhoneTrail({ index }: { index: number }) {
           className="run-trail absolute top-[17px] left-0 h-full w-1 origin-top bg-pink"
         />
       )}
-      <span className="run-ping absolute top-2 -left-[7px] size-[18px] border-2 border-lime" />
-      <span className="run-marker cut-corner-[6px] absolute top-2 -left-[7px] size-[18px] bg-paper" />
+      <span className="run-ping absolute top-[8px] -left-[7px] size-[18px] border-2 border-lime" />
+      <span className="run-marker absolute top-0 -left-[7px] flex h-[34px] w-[18px] items-center justify-center">
+        <span className="absolute inset-y-0 w-0.5 bg-lime" />
+        <span className="relative h-5 w-3 bg-lime ring-4 ring-lime/25" />
+      </span>
     </span>
   );
 }
