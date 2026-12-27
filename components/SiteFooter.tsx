@@ -1,0 +1,15 @@
+import { NavLink } from "./NavLink";
+
+export function SiteFooter() {
+  return (
+    <footer className="bg-wine text-[18px] font-bold">
+      <div className="page-width flex flex-col gap-4 py-7 md:flex-row md:items-center md:justify-between">
+        <p>Finance Club, NIT Rourkela</p>
+        <nav aria-label="Legal" className="flex gap-8">
+          <NavLink href="/privacy">Privacy policy</NavLink>
+          <NavLink href="/terms">Terms of service</NavLink>
+        </nav>
+      </div>
+    </footer>
+  );
+}

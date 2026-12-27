@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-pink: #ff4d8d;
+  --color-lime: #c6ff3d;
+  --color-lilac: #b9a5ff;
+  --color-blue: #4fb3ff;
+  --color-wine: #4a0c2c;
+  --color-ink: #0e0710;
+  --color-paper: #f7edf3;
+  /* Supporting shades used in the Figma pages. */
+  --color-card: #1e0b22;
+  --color-soft: #d9c6d4;
+  --color-violet: #7a3cff;
+}
+
+@theme inline {
+  --font-heading: var(--font-unbounded);
+  --font-body: var(--font-chakra-petch);
+}
+
+html {
+  color-scheme: dark;
+  background: var(--color-ink);
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-chakra-petch), sans-serif;
+  font-weight: 500;
+  /* Figma's "auto" line height is the font's own, not Tailwind's 1.5. */
+  line-height: normal;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 4px;
+}
+
+/* Content stays centred at the 1440 design width; backgrounds sit outside it. */
+:root {
+  --page-gutter: 20px;
+
+  @media (width >= 48rem) {
+    --page-gutter: 40px;
+  }
+
+  @media (width >= 80rem) {
+    --page-gutter: 100px;
+  }
+}
+
+@utility page-width {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* Starts level with page-width content but runs to the edges of the screen.
+   Needs a full-width @container parent. */
+@utility page-bleed {
+  padding-inline: max(var(--page-gutter), calc(50cqw - 720px + var(--page-gutter)));
+}
+
+/* The clipped bottom-right corner used on buttons, cards and highlights. */
+@utility cut-corner-* {
+  --cut: --value([length]);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%
+  );
+}
+
+/* A band whose top edge steps up from --step-at, measured from page centre. */
+@utility stepped-band {
+  clip-path: polygon(
+    0 28px,
+    calc(50% + var(--step-at)) 28px,
+    calc(50% + var(--step-at) + 32px) 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

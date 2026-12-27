@@ -1,0 +1,24 @@
+import type { Metadata } from "next";
+import { Contact } from "@/components/home/Contact";
+import { Events } from "@/components/home/Events";
+import { Opening } from "@/components/home/Opening";
+import { Prizes } from "@/components/home/Prizes";
+import { Sponsors } from "@/components/home/Sponsors";
+import { Timeline } from "@/components/home/Timeline";
+
+export const metadata: Metadata = {
+  description: "TRADE THE FUTURE. HACK THE MARKET. 30–31 JAN 2027, NIT ROURKELA",
+};
+
+export default function HomePage() {
+  return (
+    <>
+      <Opening />
+      <Events />
+      <Timeline />
+      <Prizes />
+      <Sponsors />
+      <Contact />
+    </>
+  );
+}
