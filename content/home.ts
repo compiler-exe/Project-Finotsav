@@ -32,7 +32,7 @@ export const events: FestEvent[] = [
   },
 ];
 
-/** Positions are the marker centres in run-up.svg, as a share of its size. */
+/** Positions are the marker centres on the run-up chart, in percent. */
 export const milestones = [
   { date: "10 Dec", label: "Sign-up opens", x: 1.81, y: 85.71, side: "below" },
   {

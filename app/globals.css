@@ -105,6 +105,144 @@ body {
   }
 }
 
+/*
+ * The run-up chart. Everything is drawn in its finished state by default.
+ * "waiting" hides it until it scrolls into view and "playing" runs the climb,
+ * so it is still complete without JavaScript or with reduced motion.
+ */
+[data-run="waiting"] {
+  & .run-line,
+  & .run-bar,
+  & .run-marker,
+  & .run-trail {
+    visibility: hidden;
+  }
+  & .run-label {
+    opacity: 0.25;
+  }
+}
+
+.run-head,
+.run-ping {
+  opacity: 0;
+}
+
+.run-bar,
+.run-marker,
+.run-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+[data-run="playing"] {
+  & .run-line,
+  & .run-head,
+  & .run-trail {
+    animation: var(--duration) cubic-bezier(0.45, 0, 0.55, 1) var(--at) backwards;
+  }
+  & .run-line {
+    animation-name: run-line;
+  }
+  & .run-head {
+    animation-name: run-head;
+    animation-fill-mode: none;
+  }
+  & .run-trail {
+    animation-name: run-trail;
+  }
+  & .run-bar {
+    animation: run-bar 420ms cubic-bezier(0.2, 1.4, 0.4, 1) var(--at) backwards;
+  }
+  & .run-marker {
+    animation: run-marker 320ms cubic-bezier(0.2, 1.6, 0.4, 1) var(--at)
+      backwards;
+  }
+  & .run-ping {
+    animation: run-ping 700ms ease-out var(--at);
+  }
+  & .run-label {
+    animation:
+      run-light 120ms ease-out var(--at) backwards,
+      run-shake 450ms linear var(--at);
+  }
+}
+
+@keyframes run-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes run-head {
+  from {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+
+@keyframes run-trail {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes run-bar {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes run-marker {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes run-ping {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(4.5);
+  }
+}
+
+@keyframes run-light {
+  from {
+    opacity: 0.25;
+  }
+}
+
+@keyframes run-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  12%,
+  36% {
+    transform: translateX(-5px);
+  }
+  24%,
+  48% {
+    transform: translateX(5px);
+  }
+  62% {
+    transform: translateX(-3px);
+  }
+  76% {
+    transform: translateX(3px);
+  }
+  88% {
+    transform: translateX(-1px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

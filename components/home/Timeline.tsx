@@ -1,62 +1,42 @@
-import Image from "next/image";
-import type { CSSProperties } from "react";
-import { milestones } from "@/content/home";
-import runUp from "@/public/images/home/run-up.svg";
+"use client";
+
 import tradingFloor from "@/public/images/home/trading-floor.png";
 import { TintedArt } from "../TintedArt";
+import { RunUp } from "./RunUp";
 import { SectionHeading } from "./SectionHeading";
-
-/** Gap between a marker's centre and its label, as a share of chart height. */
-const LABEL_GAP = 3.4;
+import { useRunUp } from "./useRunUp";
 
 export function Timeline() {
+  const { sectionRef, chartRef, backdropRef, triggerRef, state } = useRunUp();
+
   return (
     <section
+      ref={sectionRef}
       id="timeline"
       className="relative isolate overflow-hidden bg-card py-16 md:py-[70px]"
     >
-      <TintedArt
-        image={tradingFloor}
-        imageClassName="opacity-35"
-        tintClassName="opacity-28"
+      {/* The tint blends with this layer's own colour, so it needs one. */}
+      <div
+        ref={backdropRef}
+        className="absolute inset-0 -z-10 origin-[20%_70%] bg-card"
+      >
+        <TintedArt
+          image={tradingFloor}
+          imageClassName="opacity-35"
+          tintClassName="opacity-28"
+        />
+      </div>
+      {/* The climb starts when this point of the section comes into view. */}
+      <span
+        ref={triggerRef}
+        aria-hidden
+        className="absolute top-[45%] left-0 size-px lg:top-[80%]"
       />
       <div className="page-width">
-        <SectionHeading>The run-up</SectionHeading>
-        <div className="@container relative mt-8 lg:mt-0">
-          <Image src={runUp} alt="" className="hidden h-auto w-full lg:block" />
-          <ol className="ml-2 flex flex-col gap-7 border-l-4 border-pink lg:contents">
-            {milestones.map(({ date, label, x, y, side }, index) => (
-              <li
-                key={date}
-                style={
-                  {
-                    "--left": side === "below" ? `${x}%` : "auto",
-                    // Right-hand labels end level with the marker's outer edge.
-                    "--right": side === "above" ? `${99.1 - x}%` : "auto",
-                    "--top": side === "below" ? `${y + LABEL_GAP}%` : "auto",
-                    "--bottom":
-                      side === "above" ? `${100 - y + LABEL_GAP}%` : "auto",
-                  } as CSSProperties
-                }
-                className={`relative pl-7 lg:absolute lg:top-(--top) lg:right-(--right) lg:bottom-(--bottom) lg:left-(--left) lg:pl-0 ${
-                  side === "above" ? "lg:text-right" : ""
-                }`}
-              >
-                <span className="cut-corner-[6px] absolute top-2 -left-[11px] size-[18px] bg-paper lg:hidden" />
-                <h3
-                  className={`text-[24px] font-bold lg:text-[2.26cqw] ${
-                    index === milestones.length - 1 ? "text-lime" : "text-pink"
-                  }`}
-                >
-                  {date}
-                </h3>
-                <p className="text-[20px] text-lilac lg:-mt-[0.35cqw] lg:text-[1.96cqw]">
-                  {label}
-                </p>
-              </li>
-            ))}
-          </ol>
+        <div className="relative z-10">
+          <SectionHeading>The run-up</SectionHeading>
         </div>
+        <RunUp ref={chartRef} state={state} />
       </div>
     </section>
   );
