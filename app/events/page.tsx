@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { EventCards } from "@/components/events/EventCards";
+import { Prizes } from "@/components/events/Prizes";
+import { RevealOnScroll } from "@/components/home/RevealOnScroll";
 import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = {
@@ -9,9 +11,10 @@ export const metadata: Metadata = {
 
 export default function EventsPage() {
   return (
-    <>
+    <RevealOnScroll>
       <PageHero title="Events" intro="Pick a file" />
       <EventCards />
-    </>
+      <Prizes />
+    </RevealOnScroll>
   );
 }
