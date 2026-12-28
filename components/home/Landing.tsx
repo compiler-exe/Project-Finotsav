@@ -55,7 +55,8 @@ export function Landing() {
 
       <div className="page-width pointer-events-none flex flex-1 flex-col justify-center pt-[12.6ch] pb-9 cramped:pt-[14.9ch] zoomed:pt-[20ch] sideways:pt-[10.6ch] sideways:pb-6 sideways:roomy:pt-[7.9ch] md:pb-12 lg:pt-[11ch] lg:pb-10">
         <div ref={titleRef} className="will-change-transform">
-          <h1 className="opening-title -ml-[0.04em] font-heading text-[clamp(2rem,13vw,5.5rem)] zoomed:text-[12vw] min-[300px]:cramped:text-[9vw] enlarged:text-[6.4vw] enlarged-tablet:text-[6.4vw] sideways:text-[min(13vw,17svh)] sideways:crowded:text-[min(6vw,17svh)] leading-[1.24] font-extrabold [text-shadow:0.068em_0.054em_0_var(--color-pink)] lg:text-[6.6vw] wide:text-[clamp(5.5rem,10.28vw,9.25rem)]">
+          {/* A wide "0" means enlarged text. The name then grows less, to stay whole. */}
+          <h1 className="opening-title -ml-[0.04em] font-heading text-[clamp(2rem,13vw,5.5rem)] md:text-[calc(5.5rem-max(0px,1ch-10.3px)*6)] zoomed:text-[12vw] min-[300px]:cramped:text-[9vw] enlarged:text-[6.4vw] enlarged-tablet:text-[6.4vw] sideways:text-[min(13vw,17svh)] sideways:crowded:text-[min(6vw,17svh)] leading-[1.24] font-extrabold [text-shadow:0.068em_0.054em_0_var(--color-pink)] lg:text-[6.2vw] wide:text-[max(4rem,clamp(5.5rem,10.28vw,9.25rem)-max(0px,1ch-10.3px)*7)]">
             <GlitchText>FINOTSAV</GlitchText>
           </h1>
           <p className="opening-rise mt-1 text-[20px] font-bold text-glow-ink [--delay:1150ms] md:text-[34px]">

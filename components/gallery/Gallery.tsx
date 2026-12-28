@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { PageHero } from "../PageHero";
 import { FlyThrough, type FlyThroughHandle } from "./FlyThrough";
 import { Lightbox } from "./Lightbox";
@@ -17,9 +18,17 @@ type GalleryProps = { title: string; intro: string };
 export function Gallery({ title, intro }: GalleryProps) {
   const [openPhoto, setOpenPhoto] = useState<number | null>(null);
   const [hasNoRoom, setHasNoRoom] = useState(false);
-  const handleNoRoom = useCallback(() => setHasNoRoom(true), []);
   const flyThroughRef = useRef<FlyThroughHandle>(null);
   const gridRef = useRef<HTMLUListElement>(null);
+
+  const handleNoRoom = useCallback((card: number | null) => {
+    flushSync(() => setHasNoRoom(true));
+    if (card === null) return;
+    gridRef.current?.children[card].scrollIntoView({
+      behavior: "instant",
+      block: "center",
+    });
+  }, []);
 
   // A turned phone may have room again. Its browser bars only change the height.
   useEffect(() => {

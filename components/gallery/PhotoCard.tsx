@@ -19,7 +19,7 @@ export function PhotoCard({
 }: PhotoCardProps) {
   const { tag, caption, photo } = slot;
   const frame =
-    "cut-corner-[28px] md:cut-corner-[40px] block w-full bg-card p-2.5 text-left md:p-3.5";
+    "hover-card cut-corner-[28px] md:cut-corner-[40px] block w-full bg-card p-2.5 text-left md:p-3.5";
 
   if (!photo) {
     return (
@@ -28,7 +28,7 @@ export function PhotoCard({
         <div className="grid aspect-4/3 place-items-center border-2 border-dashed border-lilac text-[18px] text-lilac md:text-[20px]">
           Photo goes here
         </div>
-        <Caption className={captionClassName}>{caption}</Caption>
+        {caption && <Caption className={captionClassName}>{caption}</Caption>}
       </div>
     );
   }
@@ -46,7 +46,7 @@ export function PhotoCard({
         draggable={false}
         className={`h-auto w-full ${photoClassName}`}
       />
-      <Caption className={captionClassName}>{caption}</Caption>
+      {caption && <Caption className={captionClassName}>{caption}</Caption>}
     </button>
   );
 }

@@ -4,11 +4,11 @@ import { PauseButton } from "./PauseButton";
 
 export function SiteHeader() {
   return (
-    <header className="pointer-events-none absolute inset-x-0 top-0 z-10 [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
+    <header className="pointer-events-none absolute inset-x-0 top-0 z-10 text-glow-ink [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
       <div className="page-width flex flex-wrap items-start justify-between pt-5 roomy:gap-y-2 md:pt-[34px] xl:pr-[24px]">
         <Link
           href="/"
-          className="py-1.5 font-heading text-[20px] font-bold whitespace-nowrap text-lime cramped:min-w-0 cramped:flex-1 cramped:whitespace-normal zoomed:text-[8vw] enlarged:text-[17px] md:text-[22px]"
+          className="py-1.5 font-heading text-[20px] font-bold whitespace-nowrap text-lime cramped:basis-[calc(100%-44px)] cramped:whitespace-normal zoomed:text-[8vw] enlarged:text-[17px] md:text-[22px]"
         >
           FINOTSAV 4.0
         </Link>

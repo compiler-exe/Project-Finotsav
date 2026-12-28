@@ -1,34 +1,71 @@
 export type FestEvent = {
   code: string;
   colour: string;
+  /** The same colour for the small labels on the back of the card. */
+  accent: string;
   name: [string, string];
   team: string;
   entry: string;
-  /** Where "OPEN FILE" goes. Without it the label is not clickable. */
-  href?: string;
+  /** The back of the card, worded as in the Finotsav 4.0 brochure. */
+  summary: string;
+  /** \u00a0 is a space, and \u2060 a join, that keeps a date on one line. */
+  details: { label: string; value: string }[];
 };
 
 export const events: FestEvent[] = [
   {
     code: "GAME",
     colour: "bg-pink",
+    accent: "text-pink",
     name: ["Game Over?", "The Growth Paradox"],
     team: "Team 2–4",
     entry: "Unstop, by 28 Dec",
+    summary:
+      "Strategy case competition: fix a gaming chain whose growth isn’t turning into profit.",
+    details: [
+      { label: "Registration", value: "10–28\u00a0Dec, on Unstop" },
+      { label: "Round 1", value: "Quiz, 28\u00a0Dec – 2\u00a0Jan" },
+      { label: "R1 results", value: "3\u00a0Jan" },
+      { label: "Round 2", value: "Problem statement, 4\u00a0Jan" },
+      { label: "Submit by", value: "10\u00a0Jan" },
+      { label: "Final results", value: "15\u00a0Jan" },
+      { label: "Team size", value: "2–4" },
+    ],
   },
   {
     code: "EQTY",
     colour: "bg-blue",
+    accent: "text-blue",
     name: ["Equity Research", "Competition"],
     team: "Solo or 3–4",
     entry: "Unstop, by 28 Dec",
+    summary:
+      "Equity research competition: a quiz round, then a problem statement to solve and submit.",
+    details: [
+      { label: "Registration", value: "10–28\u00a0Dec, on Unstop" },
+      { label: "Round 1", value: "28\u00a0Dec – 2\u00a0Jan" },
+      { label: "R1 results", value: "3\u00a0Jan" },
+      { label: "Round 2", value: "Problem statement, 4\u00a0Jan" },
+      { label: "Submit by", value: "10\u00a0Jan" },
+      { label: "Final results", value: "15\u00a0Jan" },
+      { label: "Team size", value: "Solo or 3–4" },
+    ],
   },
   {
     code: "INSDR",
     colour: "bg-lilac",
+    accent: "text-lilac",
     name: ["The Insider", "live on campus"],
     team: "Team 2–4",
     entry: "On the spot, 30–31 Jan",
+    summary:
+      "An offline event on campus on 30\u2060–\u206031\u00a0Jan. Register on the spot.",
+    details: [
+      { label: "Dates", value: "30–31\u00a0Jan" },
+      { label: "Mode", value: "Offline" },
+      { label: "Team size", value: "2–4" },
+      { label: "Registration", value: "On the spot" },
+    ],
   },
 ];
 
@@ -82,7 +119,7 @@ export const milestones = [
 ] as const;
 
 export const prizeSteps = [
-  "Register on Unstop",
+  "Register on Unstop or on the spot",
   "Build your team",
   "Show up and play",
 ];

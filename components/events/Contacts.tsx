@@ -15,7 +15,7 @@ export function Contacts() {
               key={name}
               data-reveal="slide"
               style={inOrder(index)}
-              className="cut-corner-[34px] flex flex-wrap items-center justify-between max-[389px]:flex-col max-[389px]:items-start gap-x-6 gap-y-2 bg-wine px-6 py-5 md:px-[30px]"
+              className="hover-card cut-corner-[34px] flex flex-wrap items-center justify-between max-[389px]:flex-col max-[389px]:items-start gap-x-6 gap-y-2 bg-wine px-6 py-5 md:px-[30px]"
             >
               <div>
                 <h3 className="text-[26px] font-bold text-lime md:text-[36px]">

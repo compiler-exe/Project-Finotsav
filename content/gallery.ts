@@ -18,7 +18,8 @@ export type Photo = {
 
 export type GallerySlot = {
   tag: string;
-  caption: string;
+  /** Shown under the photo. Leave out for none. */
+  caption?: string;
   /** Leave out to show an empty "Photo goes here" card. */
   photo?: Photo;
 };
@@ -32,27 +33,22 @@ export type GallerySlot = {
 export const gallerySlots: GallerySlot[] = [
   {
     tag: "On stage",
-    caption: "Caption",
     photo: { image: onStage1, alt: "Riya Upreti speaking into a microphone" },
   },
   {
     tag: "On stage",
-    caption: "Caption",
     photo: { image: onStage2, alt: "Bhanu Pathak speaking into a microphone" },
   },
   {
     tag: "On stage",
-    caption: "Caption",
     photo: { image: onStage3, alt: "A speaker standing with a microphone" },
   },
   {
     tag: "Competitions",
-    caption: "Caption",
     photo: { image: competitions1, alt: "Students in discussion around a desk" },
   },
   {
     tag: "Competitions",
-    caption: "Caption",
     photo: {
       image: competitions2,
       alt: "Three students working through papers",
@@ -60,7 +56,6 @@ export const gallerySlots: GallerySlot[] = [
   },
   {
     tag: "Competitions",
-    caption: "Caption",
     photo: {
       image: competitions3,
       alt: "Students gathered around laptops in front of a projector screen",
@@ -68,12 +63,10 @@ export const gallerySlots: GallerySlot[] = [
   },
   {
     tag: "Competitions",
-    caption: "Caption",
     photo: { image: competitions4, alt: "A classroom full of participants" },
   },
   {
     tag: "Finotsav 3.0",
-    caption: "Caption",
     photo: {
       image: finotsav1,
       alt: "Thrilling Shark Tank Treasure Hunt artwork",
@@ -81,12 +74,10 @@ export const gallerySlots: GallerySlot[] = [
   },
   {
     tag: "Finotsav 3.0",
-    caption: "Caption",
     photo: { image: finotsav2, alt: "Monopoly artwork" },
   },
   {
     tag: "Finotsav 3.0",
-    caption: "Caption",
     photo: { image: finotsav3, alt: "IPL Auction artwork" },
   },
 ];

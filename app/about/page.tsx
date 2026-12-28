@@ -65,7 +65,7 @@ function WhatWeDo() {
       {activities.map(({ title, text }) => (
         <li
           key={title}
-          className="flex flex-col gap-3 bg-card px-[26px] enlarged:px-4 pt-7 pb-8"
+          className="hover-card flex flex-col gap-3 bg-card px-[26px] enlarged:px-4 pt-7 pb-8"
         >
           <h3 className="text-[24px] enlarged:text-[6vw] font-bold text-lime md:text-[26px]">
             {title}
@@ -113,7 +113,7 @@ function Legacy() {
             <ul className="flex max-w-[840px] flex-col gap-[26px]">
               {entries.map(({ title, text }) => (
                 <li key={title} className="flex flex-col gap-1.5">
-                  <h4 className="text-[22px] font-bold md:text-[27px]">
+                  <h4 className="text-[22px] zoomed:text-[8vw] enlarged:text-[4.6vw] font-bold md:text-[27px]">
                     {title}
                   </h4>
                   <p className="text-[18px] leading-[1.45] text-pretty text-soft md:text-[21px] md:leading-[30px] md:text-wrap">

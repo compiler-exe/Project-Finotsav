@@ -23,7 +23,7 @@ type FlyThroughProps = {
   isPaused: boolean;
   onOpen: (index: number) => void;
   /** The title does not fit on the screen, so nobody could read all of it. */
-  onNoRoom: () => void;
+  onNoRoom: (card: number | null) => void;
   ref: Ref<FlyThroughHandle>;
 };
 
@@ -121,12 +121,12 @@ export function FlyThrough({
           <h2 className="font-heading text-[clamp(2rem,7vw,6rem)] font-extrabold">
             Market closed
           </h2>
-          <div className="flex flex-col items-center gap-4 text-[20px] font-bold sm:flex-row sm:gap-6 md:text-[26px]">
-            <CutAction variant="outline" onClick={goToStart}>
-              Start over
-            </CutAction>
+          <div className="flex flex-col items-center gap-4 text-[20px] font-bold sideways:flex-row sm:flex-row sm:gap-6 md:text-[26px]">
             <CutAction variant="solid" href="/events">
               See the events
+            </CutAction>
+            <CutAction variant="outline" onClick={goToStart}>
+              Start over
             </CutAction>
           </div>
         </div>

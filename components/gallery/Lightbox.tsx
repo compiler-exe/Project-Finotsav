@@ -1,8 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { type KeyboardEvent, useEffect, useRef } from "react";
+import {
+  type KeyboardEvent,
+  type PointerEvent,
+  useEffect,
+  useRef,
+} from "react";
 import { gallerySlots } from "@/content/gallery";
+
+/** Sideways movement that counts as a swipe. */
+const SWIPE_PX = 40;
 
 type LightboxProps = {
   index: number;
@@ -23,6 +31,7 @@ const findPhoto = (from: number, direction: 1 | -1) => {
 export function Lightbox({ index, onChange, onClose }: LightboxProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const spaceRef = useRef<HTMLDivElement>(null);
+  const pressRef = useRef<number>(null);
   const { tag, caption, photo } = gallerySlots[index];
 
   useEffect(() => {
@@ -41,6 +50,13 @@ export function Lightbox({ index, onChange, onClose }: LightboxProps) {
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.key === "ArrowRight") move(1);
     if (event.key === "ArrowLeft") move(-1);
+  };
+
+  const handlePointerUp = ({ clientX }: PointerEvent) => {
+    if (pressRef.current === null) return;
+    const distance = clientX - pressRef.current;
+    pressRef.current = null;
+    if (Math.abs(distance) > SWIPE_PX) move(distance < 0 ? 1 : -1);
   };
 
   if (!photo) return null;
@@ -64,17 +80,28 @@ export function Lightbox({ index, onChange, onClose }: LightboxProps) {
       }}
       className="m-auto max-h-dvh max-w-none overflow-y-auto bg-transparent text-paper backdrop:bg-ink/92"
     >
-      {/* One size for every photo, so the buttons stay under the finger. */}
-      <figure className="flex w-[min(92vw,1100px)] flex-col gap-3 [--room:min(68svh,100svh-160px)]">
-        <div className="flex items-center justify-between gap-6">
-          <span className="text-[18px] font-bold text-lime md:text-[22px]">
+      {/*
+        One size for every photo, so the buttons stay under the finger. On a
+        phone held sideways they sit beside the photo, which gets the height.
+      */}
+      <figure className="relative flex w-[min(92vw,1100px)] flex-col gap-3 [--room:min(68svh,100svh-160px)] sideways:[--room:calc(100svh-24px)]">
+        <div className="pointer-events-none z-1 flex items-center justify-between gap-6 sideways:absolute sideways:inset-x-0 sideways:top-0 sideways:items-start [&_button]:pointer-events-auto">
+          <span className="sideways:max-w-[100px] text-[18px] font-bold text-lime md:text-[22px]">
             {tag}
           </span>
           <IconButton label="Close" path="M5 5l14 14M19 5L5 19" onClick={onClose} />
         </div>
         <div
           ref={spaceRef}
-          className="grid h-(--room) place-items-center overflow-hidden"
+          onPointerDown={({ isPrimary, pointerType, clientX }) => {
+            const isFinger = isPrimary && pointerType !== "mouse";
+            pressRef.current = isFinger ? clientX : null;
+          }}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={() => {
+            pressRef.current = null;
+          }}
+          className="grid h-(--room) touch-pan-y touch-pinch-zoom place-items-center overflow-hidden sideways:px-[104px]"
         >
           <Image
             key={index}
@@ -88,11 +115,13 @@ export function Lightbox({ index, onChange, onClose }: LightboxProps) {
         <p aria-live="polite" className="sr-only">
           {photo.alt}
         </p>
-        <div className="flex min-h-[3em] items-start justify-between gap-6">
-          <figcaption className="text-[18px] text-soft md:text-[20px]">
-            {caption}
-          </figcaption>
-          <div className="flex gap-2">
+        <div className="pointer-events-none z-1 flex min-h-[3em] items-start justify-between gap-6 sideways:absolute sideways:inset-x-0 sideways:bottom-0 sideways:items-end [&_button]:pointer-events-auto">
+          {caption && (
+            <figcaption className="text-[18px] text-soft sideways:max-w-[100px] sideways:text-[15px] md:text-[20px]">
+              {caption}
+            </figcaption>
+          )}
+          <div className="ml-auto flex gap-2">
             <IconButton
               label="Previous photo"
               path="M15 5l-7 7 7 7"

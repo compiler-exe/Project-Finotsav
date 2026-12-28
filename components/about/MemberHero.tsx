@@ -101,6 +101,9 @@ export function MemberHero({ title, intro }: MemberHeroProps) {
           />
         </div>
 
+        {/* Dims the atoms that fly behind the menu. */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-32 bg-linear-to-b/srgb from-ink/90 via-ink/70 to-transparent sideways:h-20" />
+
         {/* The atoms fade out here instead of ending in a straight line. */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-10 bg-linear-to-b/srgb from-transparent to-ink sideways:h-6" />
 

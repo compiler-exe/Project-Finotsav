@@ -29,12 +29,13 @@ const setOpacity = (element: HTMLElement, opacity: number) => {
 /**
  * Ties the stage to the scroll position. Styles are written straight to the
  * elements, so React only re-renders when a different card comes into focus.
- * `onNoRoom` is called when the title is too tall for the screen.
+ * `onNoRoom` is called when the title is too tall for the screen, with the card
+ * that was in focus.
  */
 export function useFlight(
   cards: number,
   isPaused: boolean,
-  onNoRoom: () => void,
+  onNoRoom: (card: number | null) => void,
 ) {
   const trackRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -130,11 +131,17 @@ export function useFlight(
       if (!viewport.width) return;
       const titleEnd = titleRef.current?.getBoundingClientRect().bottom ?? 0;
       const dotsStart = dotsRef.current?.getBoundingClientRect().top ?? 0;
-      if (titleEnd > dotsStart) return onNoRoom();
+      if (titleEnd > dotsStart) {
+        return onNoRoom(cardAtStep(progress * totalSteps(cards), cards));
+      }
       isCrowding = findCrowding();
       // The track grows and shrinks with the screen, so stay at the same photo.
       if (wasShown && distance !== oldDistance) {
-        const top = trackTop + progress * distance + overshoot;
+        // A jump under way stops here, so go straight to where it was heading.
+        const goal = headingTo.current;
+        const place =
+          goal === null ? progress : stepForCard(goal) / totalSteps(cards);
+        const top = trackTop + place * distance + overshoot;
         window.scrollTo({ top, behavior: "instant" });
       }
       requestDraw();

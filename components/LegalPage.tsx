@@ -49,7 +49,7 @@ export function LegalPage({
             key={heading}
             className="flex flex-col gap-3.5 text-[18px] leading-[1.55] md:text-[20px]"
           >
-            <h2 className="font-heading text-[24px] leading-[normal] font-bold text-pink md:text-[30px]">
+            <h2 className="font-heading text-[24px] zoomed:text-[9vw] enlarged:text-[5.2vw] leading-[normal] font-bold text-pink md:text-[30px]">
               {heading}
             </h2>
             <p className="max-w-[760px]">{linkPhones(text)}</p>

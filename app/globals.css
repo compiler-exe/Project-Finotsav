@@ -320,6 +320,68 @@ body {
   animation: jolt 240ms step-end;
 }
 
+/*
+ * A card that comes towards the visitor under the mouse. It only grows, because
+ * a card that also moved up would slip off a pointer resting on its bottom edge.
+ * The light is an inner shadow, so it follows clipped corners.
+ */
+.hover-card {
+  transition:
+    scale 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 500ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  @media (hover: hover) {
+    &:hover {
+      box-shadow:
+        inset 0 0 0 100vmax color-mix(in srgb, var(--color-paper) 8%, transparent),
+        0 22px 44px rgb(0 0 0 / 0.55);
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      scale: var(--grow, 1.03);
+    }
+  }
+}
+
+/*
+ * A card with two sides, both in the same grid cell so it is as tall as the
+ * taller one. Without JavaScript the back is shown below the front.
+ */
+.flip-card {
+  display: grid;
+  perspective: 1400px;
+}
+
+.flip-card-sides {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(0.5, 0, 0.3, 1);
+
+  &[data-open="true"] {
+    transform: rotateY(180deg);
+  }
+
+  & > * {
+    grid-area: 1 / 1;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+  & > :last-child {
+    transform: rotateY(180deg);
+  }
+
+  /* Older browsers do not know this query, so it only undoes the stacking. */
+  @media (scripting: none) {
+    & > :first-child,
+    & > :last-child {
+      grid-area: auto;
+      transform: none;
+    }
+  }
+}
+
 /* A bright band that skips down the card. Each card takes its turn. */
 .card-artifact::after {
   content: "";
@@ -517,16 +579,23 @@ body {
   /* Comes forward off the wall. */
   @media (hover: hover) {
     &:hover {
-      transform: scale(1.045);
       box-shadow:
         0 0 54px color-mix(in srgb, var(--accent) 62%, transparent),
         0 40px 40px -12px rgb(0 0 0 / 0.8);
     }
   }
 
-  &:active {
-    transform: scale(0.98);
-    transition-duration: 90ms;
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      transform: scale(1.045);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active {
+      transform: scale(0.98);
+      transition-duration: 90ms;
+    }
   }
 }
 
@@ -681,7 +750,7 @@ body {
   background: var(--color-card);
   box-shadow: inset 0 0 0 1px
     color-mix(in srgb, var(--color-paper) 10%, transparent);
-  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: scale 500ms cubic-bezier(0.16, 1, 0.3, 1);
 
   /* A soft light that follows the pointer. */
   &::before {
@@ -701,17 +770,21 @@ body {
   }
 
   @media (hover: hover) {
-    &:hover {
-      transform: translateY(-4px);
-    }
     &:hover::before {
       opacity: 1;
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      scale: var(--grow, 1.025);
     }
   }
 }
 
 .tier-card-top {
   --light: var(--color-lime);
+  --grow: 1.012;
 }
 
 /* Where the logos go. */

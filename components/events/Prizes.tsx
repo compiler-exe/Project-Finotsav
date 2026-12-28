@@ -30,10 +30,10 @@ export function Prizes() {
                   data-reveal="slide"
                   style={inOrder(index)}
                   className="flex gap-5 md:gap-6">
-                  <span className="w-[1.35em] shrink-0 text-pink">
+                  <span className="min-w-[1.35em] shrink-0 whitespace-nowrap text-pink">
                     0{index + 1}
                   </span>
-                  {step}
+                  <span className="text-balance">{step}</span>
                 </li>
               ))}
             </ol>

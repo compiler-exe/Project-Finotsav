@@ -19,6 +19,8 @@ const CHART_ZOOM = 2.6;
 const LIST_ZOOM = 1.4;
 /** Kept free beside the words, as they shake when a date is reached. */
 const EDGE = 12;
+/** The marker is never followed lower than this share of the height. */
+const LOWEST_CENTRE = 0.85;
 /** The background zooms less than the chart, which gives a sense of depth. */
 const BACKDROP_ZOOM = 1.3;
 
@@ -41,6 +43,14 @@ const findMarkers = (chart: HTMLElement, isChart: boolean) => {
     y: item.offsetTop + 17,
   }));
 };
+
+/** How far the chart's labels reach above their markers, in pixels. */
+const labelReach = (chart: HTMLElement, markers: { y: number }[]) =>
+  Math.max(
+    ...[...chart.querySelectorAll("li")].map(
+      (item, index) => markers[index].y - item.offsetTop,
+    ),
+  );
 
 /** The most the phone list can grow before its words leave the screen. */
 const listZoom = (section: HTMLElement, chart: HTMLElement) => {
@@ -71,9 +81,22 @@ const createCamera = (
   // On a short screen the list has to slide up past the heading, which fades.
   const isTight = !isChart && chartBox.bottom - sectionBox.top > viewHeight;
   section.toggleAttribute("data-tight", isTight);
+  // In a short window the camera looks higher, to keep labels off the heading.
+  const heading = section.querySelector("h1")?.getBoundingClientRect();
+  const clearOfHeading =
+    isChart && heading
+      ? heading.bottom -
+        sectionBox.top +
+        labelReach(chart, markers) * CHART_ZOOM +
+        EDGE
+      : 0;
+  const centreY = Math.min(
+    Math.max(viewHeight * 0.55, clearOfHeading),
+    viewHeight * LOWEST_CENTRE,
+  );
   const centre = {
     x: sectionBox.left + sectionBox.width * 0.45 - chartBox.left,
-    y: sectionBox.top + viewHeight * 0.55 - chartBox.top,
+    y: sectionBox.top + centreY - chartBox.top,
   };
 
   const chartFrames = cameraShots.map(({ at, date, zoom }) => {

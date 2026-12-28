@@ -3,7 +3,7 @@ import { contacts } from "@/content/home";
 /** Floats over the tiers, then settles above the footer. */
 export function ContactBar() {
   return (
-    <div className="page-width pointer-events-none sticky bottom-5 z-10 mt-8 flex justify-center sideways:static md:bottom-6 md:mt-10">
+    <div className="page-width pointer-events-none sticky bottom-5 z-10 mt-8 flex justify-center sideways:static enlarged:static md:bottom-6 md:mt-10">
       {contacts
         .filter(({ role }) => role === "Sponsorship")
         .map(({ name, role, phone }) => (
