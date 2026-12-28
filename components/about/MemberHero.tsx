@@ -104,8 +104,8 @@ export function MemberHero({ title, intro }: MemberHeroProps) {
         {/* The atoms fade out here instead of ending in a straight line. */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-10 bg-linear-to-b/srgb from-transparent to-ink sideways:h-6" />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[420px] md:max-w-none flex-wrap items-end justify-between gap-x-2 gap-y-4 sideways:mx-0 wide:mx-0 wide:max-w-[520px] wide:self-start">
-          <div aria-live={isChosen ? "polite" : "off"} className="min-w-0">
+        <div className="relative z-10 mx-auto flex w-full max-w-[420px] md:max-w-none flex-wrap items-end justify-between gap-x-2 gap-y-4 sideways:mx-0 wide:mx-0 wide:max-w-[600px] wide:self-start">
+          <div aria-live={isChosen ? "polite" : "off"} className="min-w-0 basis-full md:basis-auto wide:max-xl:basis-full">
             <p
               key={named}
               className="member-name text-[26px] leading-tight font-bold text-lime text-glow-ink md:text-[36px]"
