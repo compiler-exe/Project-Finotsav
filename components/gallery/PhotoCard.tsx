@@ -4,11 +4,19 @@ import type { GallerySlot } from "@/content/gallery";
 type PhotoCardProps = {
   slot: GallerySlot;
   sizes: string;
+  photoClassName?: string;
+  captionClassName?: string;
   onOpen: () => void;
 };
 
 /** Fills the width it is given; the photo keeps its own shape and colours. */
-export function PhotoCard({ slot, sizes, onOpen }: PhotoCardProps) {
+export function PhotoCard({
+  slot,
+  sizes,
+  photoClassName = "",
+  captionClassName = "block",
+  onOpen,
+}: PhotoCardProps) {
   const { tag, caption, photo } = slot;
   const frame =
     "cut-corner-[28px] md:cut-corner-[40px] block w-full bg-card p-2.5 text-left md:p-3.5";
@@ -20,7 +28,7 @@ export function PhotoCard({ slot, sizes, onOpen }: PhotoCardProps) {
         <div className="grid aspect-4/3 place-items-center border-2 border-dashed border-lilac text-[18px] text-lilac md:text-[20px]">
           Photo goes here
         </div>
-        <Caption>{caption}</Caption>
+        <Caption className={captionClassName}>{caption}</Caption>
       </div>
     );
   }
@@ -28,7 +36,7 @@ export function PhotoCard({ slot, sizes, onOpen }: PhotoCardProps) {
     <button
       type="button"
       onClick={onOpen}
-      className={`cursor-pointer focus-visible:-outline-offset-4 ${frame}`}
+      className={`cursor-pointer noscript:pointer-events-none focus-visible:-outline-offset-4 ${frame}`}
     >
       <Tag>{tag}</Tag>
       <Image
@@ -36,9 +44,9 @@ export function PhotoCard({ slot, sizes, onOpen }: PhotoCardProps) {
         alt={photo.alt}
         sizes={sizes}
         draggable={false}
-        className="h-auto w-full"
+        className={`h-auto w-full ${photoClassName}`}
       />
-      <Caption>{caption}</Caption>
+      <Caption className={captionClassName}>{caption}</Caption>
     </button>
   );
 }
@@ -51,9 +59,11 @@ function Tag({ children }: { children: string }) {
   );
 }
 
-function Caption({ children }: { children: string }) {
+type CaptionProps = { children: string; className: string };
+
+function Caption({ children, className }: CaptionProps) {
   return (
-    <span className="mt-2.5 block pr-8 text-[16px] text-soft md:mt-3 md:pr-10 md:text-[20px]">
+    <span className={`mt-2.5 mr-8 text-[16px] text-soft md:mt-3 md:mr-10 md:text-[20px] ${className}`}>
       {children}
     </span>
   );

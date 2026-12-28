@@ -13,11 +13,11 @@ export function Prizes() {
         </span>
       </h2>
       <div className="page-width overflow-x-clip pt-12 pb-16 md:pt-[66px] md:pb-[70px]">
-        <div className="grid items-center gap-14 lg:grid-cols-[560fr_620fr] lg:gap-[60px]">
-          <div>
+        <div className="grid items-center gap-14 wide:grid-cols-[560fr_620fr] wide:gap-[60px]">
+          <div className="min-w-0">
             <p
               data-reveal="stamp"
-              className="cut-corner-[clamp(16px,2.3vw,32px)] -ml-2 w-max bg-lime px-3 font-heading text-[clamp(3.5rem,16vw,8rem)] leading-[1.16] font-extrabold text-ink md:-ml-4 md:px-5 lg:text-[clamp(5rem,8.9vw,8rem)]">
+              className="cut-corner-[clamp(16px,2.3vw,32px)] -ml-2 w-fit max-w-full bg-lime px-3 font-heading text-[clamp(3.5rem,16vw,8rem)] zoomed:text-[14vw] min-[300px]:cramped:text-[11vw] enlarged:text-[8vw] enlarged-tablet:text-[8vw] sideways:text-[9vw] leading-[1.16] font-extrabold text-ink md:-ml-4 md:px-5 lg:text-[clamp(5rem,8.9vw,8rem)]">
               <GlitchText>₹1.5L+</GlitchText>
             </p>
             <p data-reveal="rise" className="mt-6 max-w-[560px] text-[20px] md:text-[30px]">

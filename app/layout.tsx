@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Chakra_Petch, Unbounded } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
@@ -7,6 +8,19 @@ import "./globals.css";
 const unbounded = Unbounded({
   variable: "--font-unbounded",
   subsets: ["latin"],
+});
+
+/**
+ * Only the ₹ of Unbounded (1 KB, SIL Open Font License). Google keeps that sign
+ * in a file of 115 KB, which the browser would otherwise fetch for it.
+ */
+const unboundedRupee = localFont({
+  src: "./fonts/unbounded-rupee.woff2",
+  variable: "--font-unbounded-rupee",
+  weight: "200 900",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+20B9" }],
 });
 
 const chakraPetch = Chakra_Petch({
@@ -25,11 +39,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${unbounded.variable} ${chakraPetch.variable} antialiased`}
+      className={`${unbounded.variable} ${unboundedRupee.variable} ${chakraPetch.variable} antialiased`}
     >
       <body className="relative flex min-h-dvh flex-col">
+        <a
+          href="#content"
+          className="fixed top-2 left-2 z-50 bg-lime px-5 py-3 text-[18px] font-bold text-ink not-focus:sr-only"
+        >
+          Skip to content
+        </a>
         <SiteHeader />
-        <main className="flex flex-1 flex-col">{children}</main>
+        <main
+          id="content"
+          tabIndex={-1}
+          className="flex flex-1 flex-col outline-none enlarged:hyphens-auto"
+        >
+          {children}
+        </main>
         <SiteFooter />
       </body>
     </html>

@@ -12,8 +12,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <Heading
-      data-reveal="glitch"
-      className="font-heading text-[34px] font-extrabold text-pink md:text-[56px]"
+      className="font-heading text-[34px] font-extrabold zoomed:text-[14vw] enlarged:text-[8.4vw] text-pink md:text-[56px]"
     >
       <GlitchText>{children}</GlitchText>
     </Heading>

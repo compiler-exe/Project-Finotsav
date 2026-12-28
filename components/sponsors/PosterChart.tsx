@@ -35,7 +35,7 @@ export function PosterChart({
     .join(" ");
 
   return (
-    <span aria-hidden className="relative mt-2 block min-h-0 flex-1 pr-[34px] lg:pr-[46px]">
+    <span aria-hidden className="relative mt-2 block min-h-0 flex-1 pr-[3.1em] text-[11px] wide:pr-[3.3em] wide:text-[14px]">
       <svg
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
@@ -71,11 +71,9 @@ export function PosterChart({
       </svg>
       <span
         style={{ top: `${100 - last}%` }}
-        className="absolute left-[calc(100%-34px)] -translate-y-1/2 bg-(--accent) px-1 leading-none lg:left-[calc(100%-46px)] lg:py-0.5"
+        className="absolute left-[calc(100%-3.1em)] -translate-y-1/2 bg-(--accent) px-1 leading-[1.45] wide:left-[calc(100%-3.3em)] wide:py-0.5 wide:leading-[1.15]"
       >
-        <span className="text-[11px] font-bold text-ink lg:text-[14px]">
-          {price}
-        </span>
+        <span className="font-bold text-ink">{price}</span>
       </span>
     </span>
   );

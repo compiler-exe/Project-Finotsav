@@ -25,10 +25,10 @@ export function RunUp({ state, ref }: RunUpProps) {
     <div
       ref={ref}
       data-run={state}
-      className="@container relative mt-8 origin-top-left lg:mt-0"
+      className="@container relative mt-8 origin-top-left wide:mt-0"
     >
-      <RunUpChart className="hidden lg:block" />
-      <ol className="ml-2 flex flex-col lg:contents">
+      <RunUpChart className="hidden wide:block" />
+      <ol className="ml-2 flex flex-col wide:contents">
         {milestones.map(({ date, label, align }, index) => {
           const isLast = index === milestones.length - 1;
           return (
@@ -40,20 +40,20 @@ export function RunUp({ state, ref }: RunUpProps) {
                   ...placeLabel(index),
                 } as CSSProperties
               }
-              className={`relative pl-8 lg:absolute lg:right-(--right) lg:bottom-(--bottom) lg:left-(--left) lg:p-0 ${
+              className={`relative pl-8 wide:absolute wide:right-(--right) wide:bottom-(--bottom) wide:left-(--left) wide:p-0 ${
                 isLast ? "" : "pb-7"
-              } ${align === "end" ? "lg:text-right" : ""}`}
+              } ${align === "end" ? "wide:text-right" : ""}`}
             >
               <PhoneTrail index={index} />
               <div className="run-label text-glow-ink">
-                <h3
-                  className={`text-[28px] leading-[1.15] font-bold lg:text-[2.75cqw] ${
+                <h2
+                  className={`text-[28px] leading-[1.15] font-bold wide:text-[2.75cqw] ${
                     isLast ? "text-lime" : "text-pink"
                   }`}
                 >
                   {date}
-                </h3>
-                <p className="text-[20px] leading-[1.2] font-bold text-paper lg:text-[2cqw]">
+                </h2>
+                <p className="text-[20px] leading-[1.2] font-bold text-paper wide:text-[2cqw]">
                   {label}
                 </p>
               </div>
@@ -69,7 +69,7 @@ export function RunUp({ state, ref }: RunUpProps) {
 function PhoneTrail({ index }: { index: number }) {
   const leg = legs.at(index);
   return (
-    <span aria-hidden className="lg:hidden">
+    <span aria-hidden className="wide:hidden">
       {leg && (
         <span
           style={

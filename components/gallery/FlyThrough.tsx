@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, type Ref, useImperativeHandle, useRef } from "react";
+import { type CSSProperties, type Ref, useImperativeHandle } from "react";
 import { gallerySlots } from "@/content/gallery";
 import { CutAction } from "../CutAction";
 import { GlitchText } from "../GlitchText";
@@ -22,6 +22,8 @@ type FlyThroughProps = {
   intro: string;
   isPaused: boolean;
   onOpen: (index: number) => void;
+  /** The title does not fit on the screen, so nobody could read all of it. */
+  onNoRoom: () => void;
   ref: Ref<FlyThroughHandle>;
 };
 
@@ -30,20 +32,21 @@ export function FlyThrough({
   intro,
   isPaused,
   onOpen,
+  onNoRoom,
   ref,
 }: FlyThroughProps) {
-  const dotsRef = useRef<HTMLDivElement>(null);
   const {
     trackRef,
     stageRef,
     titleRef,
     cardsRef,
     endRef,
+    dotsRef,
     backdropRef,
     activeCard,
     goToCard,
     goToStart,
-  } = useFlight(gallerySlots.length, isPaused);
+  } = useFlight(gallerySlots.length, isPaused, onNoRoom);
 
   useImperativeHandle(ref, () => ({
     returnTo: (index) => {
@@ -65,12 +68,12 @@ export function FlyThrough({
 
         <div
           ref={titleRef}
-          className="page-width absolute inset-x-0 top-[24svh] md:top-[34svh]"
+          className="page-width absolute inset-x-0 top-[max(24svh,11.8ch)] cramped:top-[max(24svh,14.9ch)] zoomed:top-[20ch] sideways:top-[11.4ch] sideways:roomy:top-[9.2ch] tablet:top-[max(34svh,11.8ch)]"
         >
-          <h1 className="font-heading text-[clamp(2.5rem,8vw,7rem)] font-extrabold md:-ml-1">
+          <h1 className="font-heading text-[clamp(2.5rem,8vw,7rem)] zoomed:text-[15vw] enlarged:text-[8.4vw] font-extrabold md:-ml-1">
             <GlitchText>{title}</GlitchText>
           </h1>
-          <p className="mt-3 max-w-[480px] text-[18px] md:text-[22px]">
+          <p className="mt-3 max-w-[26.7em] text-[18px] md:max-w-[21.8em] md:text-[22px]">
             {intro}
           </p>
         </div>
@@ -85,7 +88,7 @@ export function FlyThrough({
               key={index}
               // Nearer cards sit on top. Hidden until the first frame is drawn.
               style={{ zIndex: gallerySlots.length - index }}
-              className="invisible absolute inset-0 grid place-items-center will-change-[transform,opacity]"
+              className="invisible absolute inset-0 grid place-items-center sideways:pb-10 will-change-[transform,opacity]"
             >
               <div
                 style={
@@ -95,11 +98,15 @@ export function FlyThrough({
                       : 4 / 3,
                   } as CSSProperties
                 }
-                className="pointer-events-auto w-[min(76vw,calc(44svh*var(--ratio)))] md:w-[min(38vw,600px,calc(56svh*var(--ratio)))]"
+                // The fixed part leaves room for the words on a card and the dots.
+                className="pointer-events-auto w-[min(76vw,calc(min(44svh,100svh-210px)*var(--ratio)))] md:w-[min(38vw,600px,calc(min(56svh,100svh-230px)*var(--ratio)))] sideways:min-w-[178px]"
               >
                 <PhotoCard
                   slot={slot}
                   sizes="(min-width: 768px) 600px, 76vw"
+                  photoClassName="sideways:mx-auto sideways:max-h-[calc(100svh-210px)] sideways:w-auto"
+                  // The opened photo shows all of a long caption.
+                  captionClassName="line-clamp-2 sideways:line-clamp-1"
                   onOpen={() => onOpen(index)}
                 />
               </div>

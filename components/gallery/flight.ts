@@ -29,6 +29,9 @@ export const cardAtStep = (step: number, cards: number) => {
 
 export const titleOpacity = (step: number) => ramp(step, 0.65, 0.15);
 
+/** For a card with no room beside the title: it waits until that has gone. */
+export const crowdedOpacity = (step: number) => ramp(step, 0.65, 0.9);
+
 export const endOpacity = (step: number, cards: number) =>
   ramp(step, stepForCard(cards - 1) + 0.4, stepForCard(cards - 1) + 0.95);
 

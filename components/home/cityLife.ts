@@ -86,6 +86,7 @@ const createBillboard = ({ corners, isLit, candles }: BillboardSpec) => {
 
   return {
     panel,
+    isSurging: () => surge > 0,
     /** Sends the stock shooting up. */
     pump: () => {
       surge = 1;
@@ -428,12 +429,21 @@ export const createCityLife = (context: CanvasRenderingContext2D) => {
   };
 
   return {
-    draw: (elapsed: number) => {
+    /** While paused, only what a tap sets off still moves. */
+    draw: (elapsed: number, isPaused: boolean) => {
       context.clearRect(0, 0, ART.width, ART.height);
-      for (const billboard of billboards) billboard.draw(context, elapsed);
-      for (const draw of drawings) draw(context, elapsed);
+      for (const billboard of billboards) {
+        const isStill = isPaused && !billboard.isSurging();
+        billboard.draw(context, isStill ? 0 : elapsed);
+      }
+      for (const draw of drawings) draw(context, isPaused ? 0 : elapsed);
       drawTaps(elapsed);
     },
+    /** Whether something that a tap set off is still moving. */
+    isBusy: () =>
+      rings.length > 0 ||
+      sparks.length > 0 ||
+      billboards.some(({ isSurging }) => isSurging()),
     /** A tap at a point in the picture. Billboards react most. */
     tap: (x: number, y: number) => {
       const touched = billboards.find(({ panel }) =>

@@ -131,6 +131,16 @@ export const legacy = [
   },
 ];
 
+/** From the Finotsav 3.0 entry above. */
+export const lastEdition = {
+  title: "Finotsav 3.0",
+  numbers: [
+    { amount: "700+", label: "participants" },
+    { amount: "200+", label: "teams" },
+    { amount: "40+", label: "colleges" },
+  ],
+};
+
 export const speakers = [
   { name: "Riya Upreti", detail: "Innovision 2024", portrait: riyaUpreti },
   { name: "Bhanu Pathak", detail: "Innovision 2024", portrait: bhanuPathak },

@@ -26,6 +26,9 @@ const chartHeightAt = (progress: number) => {
   return CHART[start] + (CHART[start + 1] - CHART[start]) * (position - start);
 };
 
+/** The art fills the height of the screen, so on phones it is wider than it. */
+const SIZES = "(max-aspect-ratio: 16/9) 180vh, 100vw";
+
 export type BackdropHandle = {
   /** Draws the backdrop for a scroll progress between 0 and 1. */
   draw: (progress: number) => void;
@@ -65,7 +68,7 @@ export function Backdrop({ ref }: { ref: Ref<BackdropHandle> }) {
           alt=""
           fill
           preload
-          sizes="100vw"
+          sizes={SIZES}
           className="object-cover max-md:object-[72%]"
         />
         <div
@@ -76,7 +79,7 @@ export function Backdrop({ ref }: { ref: Ref<BackdropHandle> }) {
             src={cityPink}
             alt=""
             fill
-            sizes="100vw"
+            sizes={SIZES}
             className="object-cover max-md:object-[72%]"
           />
         </div>

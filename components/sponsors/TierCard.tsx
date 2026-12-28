@@ -31,7 +31,7 @@ export function TierCard({ tier, rank }: TierCardProps) {
       style={inOrder(column)}
       className={`tier-card scroll-mt-6 p-4 md:p-5 ${isTop ? "tier-card-top" : ""} ${card}`}
     >
-      <div className="flex items-start justify-between gap-4 px-1.5 pt-1">
+      <div className="flex flex-wrap items-start justify-between gap-x-2 px-1.5 pt-1">
         <div>
           <h2
             className={`font-bold text-lilac ${
@@ -44,7 +44,7 @@ export function TierCard({ tier, rank }: TierCardProps) {
             className={`font-heading font-extrabold ${
               isTop
                 ? "text-[40px] text-lime md:text-[64px]"
-                : "text-[28px] text-pink md:text-[32px]"
+                : "text-[28px] text-pink lg:text-[32px]"
             }`}
           >
             {price}
@@ -79,7 +79,7 @@ type BlockMeterProps = {
 /** The tier's stack from the home page, as a small rising meter. */
 function BlockMeter({ filled, isTop }: BlockMeterProps) {
   return (
-    <div aria-hidden className="mt-2 flex h-7 items-end gap-1 md:h-8">
+    <div aria-hidden className="mt-2 flex h-7 items-end gap-1 md:h-8 md:max-lg:gap-0.5">
       {Array.from({ length: MAX_BLOCKS }, (_, block) => (
         <span
           key={block}

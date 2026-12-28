@@ -53,27 +53,39 @@ export function Landing() {
 
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-linear-to-b/srgb from-ink/80 to-transparent" />
 
-      <div className="page-width pointer-events-none flex flex-1 flex-col justify-center pt-32 pb-12 lg:pt-28 lg:pb-10">
+      <div className="page-width pointer-events-none flex flex-1 flex-col justify-center pt-[12.6ch] pb-9 cramped:pt-[14.9ch] zoomed:pt-[20ch] sideways:pt-[10.6ch] sideways:pb-6 sideways:roomy:pt-[7.9ch] md:pb-12 lg:pt-[11ch] lg:pb-10">
         <div ref={titleRef} className="will-change-transform">
-          <h1 className="opening-title -ml-[0.04em] font-heading text-[clamp(2.5rem,13.4vw,5.5rem)] leading-[1.24] font-extrabold [text-shadow:0.068em_0.054em_0_var(--color-pink)] lg:text-[clamp(5.5rem,10.28vw,9.25rem)]">
+          <h1 className="opening-title -ml-[0.04em] font-heading text-[clamp(2rem,13vw,5.5rem)] zoomed:text-[12vw] min-[300px]:cramped:text-[9vw] enlarged:text-[6.4vw] enlarged-tablet:text-[6.4vw] sideways:text-[min(13vw,17svh)] sideways:crowded:text-[min(6vw,17svh)] leading-[1.24] font-extrabold [text-shadow:0.068em_0.054em_0_var(--color-pink)] lg:text-[6.6vw] wide:text-[clamp(5.5rem,10.28vw,9.25rem)]">
             <GlitchText>FINOTSAV</GlitchText>
           </h1>
-          <p className="opening-rise mt-1 text-[20px] font-bold [--delay:1150ms] md:text-[34px]">
+          <p className="opening-rise mt-1 text-[20px] font-bold text-glow-ink [--delay:1150ms] md:text-[34px]">
             TRADE THE FUTURE. HACK THE MARKET.
           </p>
-          <div className="opening-rise pointer-events-auto mt-8 flex w-max text-[20px] font-bold [--delay:1300ms] md:text-[26px]">
+          <div className="opening-rise pointer-events-auto mt-8 flex w-fit sideways:mt-4 text-[20px] font-bold [--delay:1300ms] md:text-[26px]">
             <CutAction href="/events" variant="solid">
               SEE THE EVENTS
             </CutAction>
           </div>
         </div>
       </div>
-      <div className="opening-band bg-pink text-[20px] font-bold text-ink [--step-at:220px] md:text-[28px] lg:stepped-band lg:text-[clamp(1.25rem,1.95vw,1.75rem)]">
-        <div className="page-width flex flex-col gap-1 py-4 lg:h-24 lg:flex-row lg:justify-between lg:py-0">
+      <p
+        aria-hidden
+        className="landing-hint pointer-events-none flex items-center justify-center gap-2 pb-4 text-[16px] font-bold text-glow-ink md:text-[18px] [@media(max-height:619px)]:hidden"
+      >
+        <span className="pointer-coarse:hidden">Scroll to glide in</span>
+        <span className="hidden pointer-coarse:inline">
+          Swipe up to glide in
+        </span>
+        <svg viewBox="0 0 12 8" className="landing-hint-arrow w-3.5" fill="none">
+          <path d="M1 7l5-5 5 5" stroke="var(--color-lime)" strokeWidth="2" />
+        </svg>
+      </p>
+      <div className="opening-band bg-pink text-[20px] font-bold text-ink [--step-at:190px] min-[90rem]:[--step-at:220px] md:text-[28px] lg:stepped-band lg:text-[clamp(1.25rem,1.95vw,1.75rem)]">
+        <div className="page-width flex flex-col gap-1 py-4 lg:min-h-24 lg:flex-row lg:justify-between lg:pt-0 lg:pb-3">
           <p className="lg:pt-[34px]">
-            30–31 JAN 2027 <span className="mx-2 md:mx-4">/</span> NIT ROURKELA
+            30–31 JAN 2027 <span className="mx-2 max-[374px]:mx-0 md:mx-4">/</span> NIT ROURKELA
           </p>
-          <p className="text-wine lg:w-[calc(50%-260px)] lg:pt-[18px] lg:whitespace-nowrap">
+          <p className="text-wine lg:w-[calc(50%-var(--step-at)-40px)] lg:shrink-0 lg:pt-[18px]">
             SIGN-UP CLOSES 28 DEC
           </p>
         </div>

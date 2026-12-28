@@ -1,5 +1,79 @@
 @import "tailwindcss";
 
+/*
+ * These layouts depend on how much text fits across the page, so they also
+ * change when a reader enlarges the text. They are measured in ch, the width of
+ * a "0", because some phones enlarge the letters and leave the em alone. At the
+ * usual size 1ch is about 10px.
+ */
+/* Large screens with room for the wide layouts. */
+@custom-variant wide {
+  @media (width >= 64rem) {
+    @container page (width >= 88ch) {
+      @slot;
+    }
+  }
+}
+
+/* Very narrow, or a phone with larger text: no room for things side by side. */
+@custom-variant cramped {
+  @container page (width < 31ch) {
+    @slot;
+  }
+}
+
+/* A phone with much larger text. The biggest words grow less, to stay whole. */
+@custom-variant enlarged {
+  @media (width >= 270px) {
+    @container page (width < 25ch) {
+      @slot;
+    }
+  }
+}
+
+/* The same on a small tablet or an unfolded phone. */
+@custom-variant enlarged-tablet {
+  @media (480px <= width < 64rem) {
+    @container page (width < 46ch) {
+      @slot;
+    }
+  }
+}
+
+/* No phone is this narrow: the whole page has been zoomed in. */
+@custom-variant zoomed {
+  @media (width < 270px) {
+    @slot;
+  }
+}
+
+/* Room for the logo, the menu and the pause button on one row. */
+@custom-variant roomy {
+  @container page (width >= 74ch) {
+    @slot;
+  }
+}
+
+@custom-variant crowded {
+  @container page (width < 74ch) {
+    @slot;
+  }
+}
+
+/* From a tablet up, but not a phone held sideways. */
+@custom-variant tablet {
+  @media ((width >= 48rem) and (height >= 480px)) or (width >= 64rem) {
+    @slot;
+  }
+}
+
+/* A phone held sideways: plenty of width and very little height. */
+@custom-variant sideways {
+  @media (540px <= width < 64rem) and (height < 480px) {
+    @slot;
+  }
+}
+
 @theme {
   --color-*: initial;
   --color-pink: #ff4d8d;
@@ -16,7 +90,7 @@
 }
 
 @theme inline {
-  --font-heading: var(--font-unbounded);
+  --font-heading: var(--font-unbounded-rupee), var(--font-unbounded), sans-serif;
   --font-body: var(--font-chakra-petch);
 }
 
@@ -32,11 +106,17 @@ body {
   font-weight: 500;
   /* Figma's "auto" line height is the font's own, not Tailwind's 1.5. */
   line-height: normal;
+  /* A word is split only when it is wider than its whole line. */
+  overflow-wrap: break-word;
+  container: page / inline-size;
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-lime);
-  outline-offset: 4px;
+/* In a layer, so the outline utilities on clipped buttons can move it inside. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 4px;
+  }
 }
 
 /* Content stays centred at the 1440 design width; backgrounds sit outside it. */
@@ -123,7 +203,37 @@ body {
   }
 }
 
-/* The opening of the home page, played once as it loads. */
+/* Shown while the city can move, until the visitor has glided into it. */
+.landing-hint {
+  opacity: 0;
+  transition: opacity 600ms;
+
+  .landing[data-live]:not([data-entered]) & {
+    opacity: 1;
+    transition-delay: 2.2s;
+  }
+}
+
+.landing-hint-arrow {
+  animation: hint-arrow 1.6s ease-in-out infinite;
+}
+
+@keyframes hint-arrow {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* A member's name arrives as their photo settles. */
+.member-name {
+  animation: slide 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* The opening of the home page, played once and not on every return to it. */
+.landing[data-opened] :is(.power-on, .opening-title, .opening-rise, .opening-band) {
+  animation: none;
+}
+
 /* The city switches on like an old screen: a bright line, then the picture. */
 .power-on {
   animation: power-on 650ms cubic-bezier(0.7, 0, 0.2, 1) 100ms backwards;
@@ -154,6 +264,7 @@ body {
 .glitch {
   position: relative;
   display: inline-block;
+  max-width: 100%;
   white-space: pre-line;
 
   &::before,
@@ -335,6 +446,15 @@ body {
   background: url("/images/sponsors/stock-screens.svg") center / 640px;
 }
 
+/* Saves the battery while the visitor reads the tiers below. */
+.poster-room[data-off-screen] * {
+  &,
+  &::before,
+  &::after {
+    animation-play-state: paused;
+  }
+}
+
 .wall {
   display: contents;
 }
@@ -440,60 +560,69 @@ body {
   animation: ticker 40s linear infinite;
 }
 
+/* The same condition as the wide: variant. */
 @media (width >= 64rem) {
-  .poster-room {
-    background: var(--color-ink);
-    perspective: 1400px;
-    perspective-origin: 50% 46%;
-  }
-
-  .room-sway {
-    transform-style: preserve-3d;
-    animation: room-sway 16s ease-in-out infinite alternate;
-  }
-
-  .wall {
-    position: relative;
-    display: flex;
-    gap: 34px 4%;
-    will-change: transform;
-
-    /* The screens run past each wall, so the room fills any window. */
-    &::before {
-      content: "";
-      position: absolute;
-      inset: -400px 0;
-      z-index: -1;
-      background:
-        linear-gradient(var(--shade), transparent 45%),
-        linear-gradient(rgb(14 7 16 / 0.45) 0 0),
-        url("/images/sponsors/stock-screens.svg") center / 720px;
+  @container page (width >= 88ch) {
+    .poster-room {
+      background: var(--color-ink);
+      perspective: 1400px;
+      perspective-origin: 50% 46%;
     }
-  }
 
-  .wall-back {
-    --shade: 0deg, transparent;
-    /* Keeps its screens behind its poster, like the turned walls. */
-    transform: translateZ(0);
-  }
-
-  .wall-left {
-    --shade: 270deg, rgb(14 7 16 / 0.8);
-    transform: rotateY(28deg);
-    transform-origin: right;
-
-    &::before {
-      left: -600px;
+    .room-sway {
+      transform-style: preserve-3d;
+      animation: room-sway 16s ease-in-out infinite alternate;
+      /* It lies level with the back wall and would take that poster's clicks. */
+      pointer-events: none;
     }
-  }
 
-  .wall-right {
-    --shade: 90deg, rgb(14 7 16 / 0.8);
-    transform: rotateY(-28deg);
-    transform-origin: left;
+    .poster {
+      pointer-events: auto;
+    }
 
-    &::before {
-      right: -600px;
+    .wall {
+      position: relative;
+      display: flex;
+      gap: 34px 4%;
+      will-change: transform;
+
+      /* The screens run past each wall, so the room fills any window. */
+      &::before {
+        content: "";
+        position: absolute;
+        inset: -400px 0;
+        z-index: -1;
+        background:
+          linear-gradient(var(--shade), transparent 45%),
+          linear-gradient(rgb(14 7 16 / 0.45) 0 0),
+          url("/images/sponsors/stock-screens.svg") center / 720px;
+      }
+    }
+
+    .wall-back {
+      --shade: 0deg, transparent;
+      /* Keeps its screens behind its poster, like the turned walls. */
+      transform: translateZ(0);
+    }
+
+    .wall-left {
+      --shade: 270deg, rgb(14 7 16 / 0.8);
+      transform: rotateY(28deg);
+      transform-origin: right;
+
+      &::before {
+        left: -600px;
+      }
+    }
+
+    .wall-right {
+      --shade: 90deg, rgb(14 7 16 / 0.8);
+      transform: rotateY(-28deg);
+      transform-origin: left;
+
+      &::before {
+        right: -600px;
+      }
     }
   }
 }
@@ -666,9 +795,6 @@ body {
   &[data-reveal="wipe"] {
     animation: wipe 700ms cubic-bezier(0.7, 0, 0.2, 1) backwards;
   }
-  &[data-reveal="glitch"] {
-    animation: title-in 500ms step-end backwards;
-  }
   &[data-reveal="rise"] {
     animation: rise 500ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
@@ -676,6 +802,8 @@ body {
     animation: slide 500ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay) backwards;
   }
   &[data-reveal="deal"] {
+    /* Else the moving cards shift the page when it is reloaded part-way down. */
+    overflow-anchor: none;
     animation: deal 700ms cubic-bezier(0.2, 1.1, 0.3, 1) var(--delay) backwards;
   }
   &[data-reveal="settle"] {
@@ -690,10 +818,6 @@ body {
   }
   &[data-reveal="swoop"] {
     animation: swoop 900ms cubic-bezier(0.2, 0.9, 0.3, 1) 150ms backwards;
-  }
-  &[data-reveal="stack"] .stack-block {
-    animation: stack 260ms cubic-bezier(0.2, 1.4, 0.4, 1)
-      calc(var(--delay) + var(--block) * 90ms) backwards;
   }
 }
 
@@ -835,20 +959,14 @@ body {
   }
 }
 
-@keyframes stack {
-  from {
-    opacity: 0;
-    transform: translateY(-36px);
-  }
-}
-
 /*
  * The run-up chart. It is drawn complete, and "playing" runs the climb. Before
  * that it is held back briefly, so the finished chart does not flash up first.
  * The hold ends by itself, in case the script never starts.
  */
 @media (scripting: enabled) {
-  [data-run="still"] {
+  [data-run="still"],
+  .run-wait {
     animation: run-hold 4s step-end;
   }
 }
@@ -959,6 +1077,29 @@ body {
   }
   88% {
     transform: translateX(-1px);
+  }
+}
+
+/*
+ * The pause button. Steady movement freezes in place, and effects that blink
+ * are removed, so none is left half shown. Entrances still finish.
+ */
+:root[data-motion-paused] {
+  & .rain,
+  & .ticker,
+  & .room-sway {
+    animation-play-state: paused;
+  }
+
+  & .glitch::before,
+  & .glitch::after,
+  & .card-artifact::after,
+  & .tier-card-top .tier-panel::after,
+  & .artifacts,
+  & .city-tear,
+  & .poster-live,
+  & .landing-hint-arrow {
+    animation: none;
   }
 }
 

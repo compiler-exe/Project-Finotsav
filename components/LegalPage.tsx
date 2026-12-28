@@ -13,6 +13,24 @@ type LegalPageProps = {
   sections: LegalSection[];
 };
 
+const PHONE = /(\+91(?:\u00a0\d{5}){2})/;
+
+/** Splitting on a captured pattern puts the phone numbers at the odd places. */
+const linkPhones = (text: string) =>
+  text.split(PHONE).map((part, index) =>
+    index % 2 ? (
+      <a
+        key={index}
+        href={`tel:${part.replaceAll("\u00a0", "")}`}
+        className="underline underline-offset-4 transition-colors hover:text-lime"
+      >
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  );
+
 export function LegalPage({
   title,
   intro,
@@ -34,7 +52,7 @@ export function LegalPage({
             <h2 className="font-heading text-[24px] leading-[normal] font-bold text-pink md:text-[30px]">
               {heading}
             </h2>
-            <p className="max-w-[760px]">{text}</p>
+            <p className="max-w-[760px]">{linkPhones(text)}</p>
             {points && (
               <ul className="max-w-[760px] list-disc pl-[30px] marker:text-[14px]">
                 {points.map((point) => (

@@ -16,7 +16,7 @@ export default function SponsorsPage() {
       <PosterWall />
       <TickerTape />
       {/* The contact bar floats only while this part is on screen. */}
-      <section className="pt-10 md:pt-16">
+      <section className="pt-10 pb-16 md:pt-16 md:pb-20">
         <TierBoard />
         <ContactBar />
       </section>

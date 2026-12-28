@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { isMotionPaused, useMotionPaused } from "../motionPause";
 import {
   cameraShots,
   CHART,
@@ -16,6 +17,8 @@ const EASING = "cubic-bezier(0.45, 0, 0.55, 1)";
 const START_DELAY_MS = 250;
 const CHART_ZOOM = 2.6;
 const LIST_ZOOM = 1.4;
+/** Kept free beside the words, as they shake when a date is reached. */
+const EDGE = 12;
 /** The background zooms less than the chart, which gives a sense of depth. */
 const BACKDROP_ZOOM = 1.3;
 
@@ -39,29 +42,50 @@ const findMarkers = (chart: HTMLElement, isChart: boolean) => {
   }));
 };
 
+/** The most the phone list can grow before its words leave the screen. */
+const listZoom = (section: HTMLElement, chart: HTMLElement) => {
+  const words = document.createRange();
+  const ends = [...chart.querySelectorAll(".run-label > *")].map((line) => {
+    words.selectNodeContents(line);
+    return words.getBoundingClientRect().right;
+  });
+  const left = chart.getBoundingClientRect().left;
+  const room = section.getBoundingClientRect().right - left - EDGE;
+  return Math.max(Math.min(LIST_ZOOM, room / (Math.max(...ends) - left)), 1);
+};
+
 const createCamera = (
   section: HTMLElement,
   chart: HTMLElement,
   backdrop: HTMLElement,
 ) => {
-  const isChart = matchMedia("(min-width: 64rem)").matches;
+  // The drawing is only displayed in the wide layout.
+  const isChart = Boolean(chart.querySelector("svg")?.getClientRects().length);
   const markers = findMarkers(chart, isChart);
+  const maxZoom = isChart ? CHART_ZOOM : listZoom(section, chart);
   const sectionBox = section.getBoundingClientRect();
   const chartBox = chart.getBoundingClientRect();
+  const viewHeight = isChart
+    ? sectionBox.height
+    : Math.min(sectionBox.height, window.innerHeight);
+  // On a short screen the list has to slide up past the heading, which fades.
+  const isTight = !isChart && chartBox.bottom - sectionBox.top > viewHeight;
+  section.toggleAttribute("data-tight", isTight);
   const centre = {
     x: sectionBox.left + sectionBox.width * 0.45 - chartBox.left,
-    y: sectionBox.top + sectionBox.height * 0.55 - chartBox.top,
+    y: sectionBox.top + viewHeight * 0.55 - chartBox.top,
   };
 
   const chartFrames = cameraShots.map(({ at, date, zoom }) => {
     const marker = markers[date];
-    const scale = scaleAt(zoom, isChart ? CHART_ZOOM : LIST_ZOOM);
+    const scale = scaleAt(zoom, maxZoom);
     // Zoomed in, the marker is centred. Zoomed out, it is where it belongs.
     const x = isChart ? mix(marker.x, centre.x, zoom) : marker.x;
-    const y = mix(marker.y, centre.y, zoom);
+    // A list taller than the screen follows the climb right to the end.
+    const y = mix(marker.y, centre.y, isTight && zoom ? 1 : zoom);
     const left = x - marker.x * scale;
     // The phone list must not slide up over the heading.
-    const top = Math.max(y - marker.y * scale, isChart ? -Infinity : 0);
+    const top = Math.max(y - marker.y * scale, isChart || isTight ? -Infinity : 0);
     return {
       offset: at / RUN_MS,
       easing: EASING,
@@ -93,6 +117,7 @@ const createCamera = (
       chartShot.onfinish = callback;
     },
     cancel: () => shots.forEach((shot) => shot.cancel()),
+    finish: () => shots.forEach((shot) => shot.finish()),
   };
 };
 
@@ -104,6 +129,7 @@ export function useRunUp() {
   const cameraRef = useRef<ReturnType<typeof createCamera>>(null);
   const hasPlayed = useRef(false);
   const [state, setState] = useState<RunState>("still");
+  const isPaused = useMotionPaused();
 
   const play = useCallback(() => {
     if (!sectionRef.current || !chartRef.current || !backdropRef.current) {
@@ -125,8 +151,14 @@ export function useRunUp() {
     });
   }, []);
 
+  /** Goes straight to the finished chart. */
+  const skip = useCallback(() => {
+    hasPlayed.current = true;
+    setState("finished");
+  }, []);
+
   const replay = () => {
-    if (state !== "finished") return;
+    if (state === "playing") return;
     sectionRef.current?.scrollIntoView({ behavior: "smooth" });
     play();
   };
@@ -135,14 +167,42 @@ export function useRunUp() {
     const isMotionReduced = matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    if (hasPlayed.current || isMotionReduced) return;
-
-    const timer = setTimeout(play, START_DELAY_MS);
+    const timer =
+      hasPlayed.current || isMotionReduced
+        ? undefined
+        : setTimeout(() => {
+            if (isMotionPaused()) skip();
+            else play();
+          }, START_DELAY_MS);
     return () => {
       clearTimeout(timer);
       cameraRef.current?.cancel();
+      // Next.js keeps a page you leave, so an unfinished climb starts afresh.
+      if (!hasPlayed.current) setState("still");
     };
-  }, [play]);
+  }, [play, skip]);
 
-  return { sectionRef, chartRef, backdropRef, state, replay };
+  // The climb was measured for the width it started with.
+  useEffect(() => {
+    if (state !== "playing") return;
+    const width = window.innerWidth;
+    const handleResize = () => {
+      if (window.innerWidth !== width) cameraRef.current?.finish();
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [state]);
+
+  // Pausing skips to the finished chart. It can still be replayed on request.
+  useEffect(() => {
+    if (isPaused) cameraRef.current?.finish();
+  }, [isPaused]);
+
+  return {
+    sectionRef,
+    chartRef,
+    backdropRef,
+    state: state === "still" && isPaused ? "finished" : state,
+    replay,
+  } as const;
 }

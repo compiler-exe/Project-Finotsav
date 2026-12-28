@@ -22,6 +22,7 @@ const findPhoto = (from: number, direction: 1 | -1) => {
 
 export function Lightbox({ index, onChange, onClose }: LightboxProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const spaceRef = useRef<HTMLDivElement>(null);
   const { tag, caption, photo } = gallerySlots[index];
 
   useEffect(() => {
@@ -43,6 +44,7 @@ export function Lightbox({ index, onChange, onClose }: LightboxProps) {
   };
 
   if (!photo) return null;
+  const { width, height } = photo.image;
   return (
     // The browser handles Esc, keeps focus inside and hides the page behind.
     <dialog
@@ -54,25 +56,39 @@ export function Lightbox({ index, onChange, onClose }: LightboxProps) {
       }}
       onKeyDown={handleKeyDown}
       onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        // The dark space round the photo closes it, but not its captions.
+        const isBackground =
+          event.target === event.currentTarget ||
+          event.target === spaceRef.current;
+        if (isBackground) onClose();
       }}
-      className="m-auto max-h-none max-w-none bg-transparent text-paper backdrop:bg-ink/92"
+      className="m-auto max-h-dvh max-w-none overflow-y-auto bg-transparent text-paper backdrop:bg-ink/92"
     >
-      <figure className="flex w-max max-w-[92vw] flex-col gap-3">
+      {/* One size for every photo, so the buttons stay under the finger. */}
+      <figure className="flex w-[min(92vw,1100px)] flex-col gap-3 [--room:min(68svh,100svh-160px)]">
         <div className="flex items-center justify-between gap-6">
           <span className="text-[18px] font-bold text-lime md:text-[22px]">
             {tag}
           </span>
           <IconButton label="Close" path="M5 5l14 14M19 5L5 19" onClick={onClose} />
         </div>
-        <Image
-          key={index}
-          src={photo.image}
-          alt={photo.alt}
-          sizes="92vw"
-          className="mx-auto h-auto max-h-[68svh] w-auto max-w-full"
-        />
-        <div className="flex items-center justify-between gap-6">
+        <div
+          ref={spaceRef}
+          className="grid h-(--room) place-items-center overflow-hidden"
+        >
+          <Image
+            key={index}
+            src={photo.image}
+            alt={photo.alt}
+            sizes="(min-width: 1200px) 1100px, 92vw"
+            style={{ width: `min(100%, var(--room) * ${width / height})` }}
+            className="h-auto"
+          />
+        </div>
+        <p aria-live="polite" className="sr-only">
+          {photo.alt}
+        </p>
+        <div className="flex min-h-[3em] items-start justify-between gap-6">
           <figcaption className="text-[18px] text-soft md:text-[20px]">
             {caption}
           </figcaption>
