@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from "react";
 
 /** Kept for this browser tab only, as the privacy policy describes. */
-const STORAGE_KEY = "motion";
-const PAUSED = "paused";
+export const STORAGE_KEY = "motion";
+export const PAUSED = "paused";
 
 const listeners = new Set<() => void>();
 let isPaused: boolean | undefined;
