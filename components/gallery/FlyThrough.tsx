@@ -119,7 +119,7 @@ export function FlyThrough({
           className="invisible absolute inset-0 z-20 flex flex-col items-center justify-center gap-8 px-5 text-center opacity-0"
         >
           <h2 className="font-heading text-[clamp(2rem,7vw,6rem)] font-extrabold">
-            Market closed
+            End of the roll
           </h2>
           <div className="flex flex-col items-center gap-4 text-[20px] font-bold sideways:flex-row sm:flex-row sm:gap-6 md:text-[26px]">
             <CutAction variant="solid" href="/events">

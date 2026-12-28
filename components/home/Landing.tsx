@@ -53,7 +53,7 @@ export function Landing() {
 
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-linear-to-b/srgb from-ink/80 to-transparent" />
 
-      <div className="page-width pointer-events-none flex flex-1 flex-col justify-center pt-[12.6ch] pb-9 cramped:pt-[14.9ch] zoomed:pt-[20ch] sideways:pt-[10.6ch] sideways:pb-6 sideways:roomy:pt-[7.9ch] md:pb-12 lg:pt-[11ch] lg:pb-10">
+      <div className="page-width pointer-events-none flex flex-1 flex-col justify-center pt-[12.6ch] pb-9 cramped:pt-[14.9ch] zoomed:pt-[20ch] sideways:pt-[10.6ch] sideways:pb-6 sideways:roomy:pt-[7.9ch] md:pb-12 lg:pt-[11ch] lg:pb-10 [@media(max-height:760px)]:pb-3">
         <div ref={titleRef} className="will-change-transform">
           {/* A wide "0" means enlarged text. The name then grows less, to stay whole. */}
           <h1 className="opening-title -ml-[0.04em] font-heading text-[clamp(2rem,13vw,5.5rem)] md:text-[calc(5.5rem-max(0px,1ch-10.3px)*6)] zoomed:text-[12vw] min-[300px]:cramped:text-[9vw] enlarged:text-[6.4vw] enlarged-tablet:text-[6.4vw] sideways:text-[min(13vw,17svh)] sideways:crowded:text-[min(6vw,17svh)] leading-[1.24] font-extrabold [text-shadow:0.068em_0.054em_0_var(--color-pink)] lg:text-[6.2vw] wide:text-[max(4rem,clamp(5.5rem,10.28vw,9.25rem)-max(0px,1ch-10.3px)*7)]">
@@ -61,6 +61,9 @@ export function Landing() {
           </h1>
           <p className="opening-rise mt-1 text-[20px] font-bold text-glow-ink [--delay:1150ms] md:text-[34px]">
             TRADE THE FUTURE. HACK THE MARKET.
+          </p>
+          <p className="opening-rise mt-1 text-[18px] font-bold text-lime text-glow-ink [--delay:1200ms] md:text-[24px]">
+            NIT ROURKELA’S FINANCE FEST
           </p>
           <div className="opening-rise pointer-events-auto mt-8 flex w-fit sideways:mt-4 text-[20px] font-bold [--delay:1300ms] md:text-[26px]">
             <CutAction href="/events" variant="solid">
@@ -102,6 +105,7 @@ function CityLayer({ image }: { image: typeof cityBack }) {
       alt=""
       fill
       preload
+      fetchPriority="high"
       draggable={false}
       sizes="124vw"
       className={cropClass}

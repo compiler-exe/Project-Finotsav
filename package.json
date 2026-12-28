@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "screenshots": "node scripts/screenshots.mjs",
+    "warm": "node scripts/warm-images.mjs",
+    "test": "node --test --test-concurrency=1 --test-timeout=60000 tests/",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {

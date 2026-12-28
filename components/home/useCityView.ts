@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { isMotionPaused, subscribe } from "../motionPause";
+import { isCityCovered, onCityUncovered } from "./cityCover";
 import { ART, createCityLife } from "./cityLife";
 
 /** How quickly the view catches up with the hand. */
@@ -165,7 +166,7 @@ export function useCityView() {
     };
 
     const wake = () => {
-      if (!frame) frame = requestAnimationFrame(tick);
+      if (!frame && !isCityCovered()) frame = requestAnimationFrame(tick);
     };
 
     let press: {
@@ -317,10 +318,12 @@ export function useCityView() {
     window.addEventListener("wheel", handleWheel, { passive: false });
     window.addEventListener("scroll", handleScroll, { passive: true });
     const unsubscribe = subscribe(wake);
+    const stopWaiting = onCityUncovered(wake);
     stage.dataset.live = "";
     wake();
     return () => {
       unsubscribe();
+      stopWaiting();
       stage.dataset.opened = "";
       cancelAnimationFrame(frame);
       observer.disconnect();

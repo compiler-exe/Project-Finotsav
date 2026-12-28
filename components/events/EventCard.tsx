@@ -1,11 +1,31 @@
 "use client";
 
-import { type KeyboardEvent, type Ref, useId, useRef, useState } from "react";
+import {
+  type KeyboardEvent,
+  type Ref,
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { flushSync } from "react-dom";
 import type { FestEvent } from "@/content/home";
 import { inOrder } from "../home/order";
 
+/** Matches the turn of `.flip-card-sides` in globals.css. */
+const TURN = { duration: 1000, easing: "cubic-bezier(0.5, 0, 0.3, 1)" };
+
 type EventCardProps = FestEvent & { order: number };
+
+const neverChanges = () => () => {};
+
+/** False in the page as sent, which is all there is without JavaScript. */
+const useCanTurn = () =>
+  useSyncExternalStore(
+    neverChanges,
+    () => true,
+    () => false,
+  );
 
 /** An event's file. "OPEN FILE" turns it around to show the details. */
 export function EventCard({
@@ -19,8 +39,11 @@ export function EventCard({
   details,
   order,
 }: EventCardProps) {
+  const canTurn = useCanTurn();
   const [isOpen, setIsOpen] = useState(false);
   const cardRef = useRef<HTMLLIElement>(null);
+  const sidesRef = useRef<HTMLDivElement>(null);
+  const growthRef = useRef<Animation>(null);
   const openRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -28,7 +51,11 @@ export function EventCard({
 
   const turn = (toOpen: boolean) => {
     // The side facing away cannot hold focus, so turn first, then move focus.
+    const height = sidesRef.current?.offsetHeight;
     flushSync(() => setIsOpen(toOpen));
+    // Turned back halfway: its real height only shows once this one stops.
+    growthRef.current?.cancel();
+    growthRef.current = growFrom(sidesRef.current, height);
     const button = toOpen ? closeRef.current : openRef.current;
     button?.focus({ preventScroll: true });
     showTop(cardRef.current);
@@ -50,7 +77,7 @@ export function EventCard({
       onKeyDown={closeOnEscape}
       className="flip-card scroll-mt-4 outline-none"
     >
-      <div data-open={isOpen} className="flip-card-sides">
+      <div ref={sidesRef} data-open={isOpen} className="flip-card-sides">
         <div
           inert={isOpen}
           className={`hover-card card-artifact relative cut-corner-[56px] flex min-w-0 flex-col px-6 pt-6 pb-8 font-bold text-ink md:px-[30px] wide:min-h-[470px] wide:pb-12 ${colour}`}
@@ -80,8 +107,11 @@ export function EventCard({
         </div>
 
         <div
-          inert={!isOpen}
-          className="hover-card cut-corner-[56px] flex min-w-0 flex-col bg-card px-6 pb-8 md:px-[30px] lg:max-xl:px-5"
+          inert={canTurn && !isOpen}
+          // Below the wide layout, a closed card is only as tall as its front.
+          className={`hover-card cut-corner-[56px] flex min-w-0 flex-col bg-card px-6 pb-8 md:px-[30px] lg:max-xl:px-5 ${
+            isOpen ? "" : "contain-size wide:contain-none noscript:contain-none"
+          }`}
         >
           <div aria-hidden className={`-mx-[30px] h-2.5 ${colour}`} />
           <h2
@@ -118,6 +148,21 @@ export function EventCard({
     </li>
   );
 }
+
+/** The details are taller than the front, so the card grows as it turns. */
+const growFrom = (sides: HTMLElement | null, height?: number) => {
+  if (!sides || !height || sides.offsetHeight === height) return null;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
+  // Both sides then follow the card's height, and not the other way round.
+  const gridTemplateRows = "minmax(0, 1fr)";
+  return sides.animate(
+    [
+      { height: `${height}px`, gridTemplateRows },
+      { height: `${sides.offsetHeight}px`, gridTemplateRows },
+    ],
+    TURN,
+  );
+};
 
 /** A card can be taller than the screen, so start reading it from the top. */
 const showTop = (card: HTMLElement | null) => {

@@ -234,6 +234,18 @@ body {
   animation: none;
 }
 
+/* Solid until the city shows through the name, also before the scripts start. */
+.opening:not([data-revealed]) {
+  background: var(--color-ink);
+}
+
+/* Someone who skips wants the page now, not another entrance. */
+.opening[data-skipped]
+  ~ .landing
+  :is(.opening-title, .opening-rise, .opening-band) {
+  animation: none;
+}
+
 /*
  * While the opening animation covers the page, the landing page's own entrance
  * waits. Then the city is already lit, and comes to rest as the visitor lands.
@@ -376,8 +388,9 @@ body {
 }
 
 /*
- * A card with two sides, both in the same grid cell so it is as tall as the
- * taller one. Without JavaScript the back is shown below the front.
+ * An event card with a back: both sides share one place. In the wide layout
+ * they are as tall as the taller one. In a single column a closed card is only
+ * as tall as its front. Without JavaScript the back is shown below the front.
  */
 .flip-card {
   display: grid;

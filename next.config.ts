@@ -33,6 +33,14 @@ const nextConfig: NextConfig = {
   headers: () => [{ source: "/:path*", headers: securityHeaders }],
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    // AVIF is smaller. Browsers that do not know it still get WebP.
+    formats: ["image/avif", "image/webp"],
+  },
+  experimental: {
+    // Most visits are first visits: the styles come with the page, not after it.
+    inlineCss: true,
+  },
   turbopack: {
     rules: {
       "*.css": {

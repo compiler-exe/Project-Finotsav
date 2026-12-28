@@ -341,7 +341,11 @@ export function playMarketOpen(
     frame = requestAnimationFrame(tick);
   };
 
-  const observer = new ResizeObserver(resize);
+  const observer = new ResizeObserver(() => {
+    resize();
+    // Resizing wipes the canvas, so it must be filled again in the same frame.
+    if (context && skippedAt === null) draw(context);
+  });
   resize();
   observer.observe(canvas);
   // Asks for the heavy letters now, so they are ready when the name lands.
@@ -352,6 +356,9 @@ export function playMarketOpen(
   const stop = () => {
     cancelAnimationFrame(frame);
     observer.disconnect();
+    // Empties the canvas and gives its memory back.
+    canvas.width = 0;
+    canvas.height = 0;
     canvas.style.opacity = "";
   };
   return {

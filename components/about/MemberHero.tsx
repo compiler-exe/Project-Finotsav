@@ -82,6 +82,7 @@ export function MemberHero({ title, intro }: MemberHeroProps) {
                   fill
                   preload={index === 0}
                   loading={index === 0 ? undefined : "eager"}
+                  fetchPriority={index === 0 ? "high" : undefined}
                   draggable={false}
                   sizes="(min-width: 640px) 420px, 300px"
                   className="object-cover"

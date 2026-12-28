@@ -22,6 +22,8 @@ export function TintedArt({
         alt=""
         fill
         preload={preload}
+        // Ahead of the scripts, which can wait for the picture.
+        fetchPriority={preload ? "high" : undefined}
         sizes="100vw"
         className={`-z-10 object-cover ${imageClassName}`}
       />

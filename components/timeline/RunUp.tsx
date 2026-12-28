@@ -53,7 +53,7 @@ export function RunUp({ state, ref }: RunUpProps) {
                 >
                   {date}
                 </h2>
-                <p className="text-[20px] leading-[1.2] font-bold text-paper wide:text-[2cqw]">
+                <p className="text-[20px] leading-[1.2] font-bold text-paper wide:text-[2cqw] wide:whitespace-pre-line">
                   {label}
                 </p>
               </div>

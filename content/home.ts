@@ -83,17 +83,18 @@ export const milestones = [
   },
   {
     date: "28 Dec",
-    label: "Closes, quiz opens",
+    // The chart breaks the line here. On phones it is a space.
+    label: "Sign-up closes,\nquiz opens",
     x: 34.54,
     align: "end",
-    gap: 14,
+    gap: 9,
   },
   {
     date: "3–4 Jan",
     label: "Results, Round 2",
     x: 45.45,
     align: "end",
-    gap: 32,
+    gap: 44,
   },
   {
     date: "10 Jan",

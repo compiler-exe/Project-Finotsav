@@ -68,6 +68,7 @@ export function Backdrop({ ref }: { ref: Ref<BackdropHandle> }) {
           alt=""
           fill
           preload
+          fetchPriority="high"
           sizes={SIZES}
           className="object-cover max-md:object-[72%]"
         />

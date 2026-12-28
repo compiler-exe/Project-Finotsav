@@ -52,6 +52,8 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+The tests in `tests/` use the site in a real browser (Chromium). With a finished build running (`npm run build`, then `npx next start -p 3100`), run `npm test` in a second terminal. Set `CHROMIUM` if the browser is not at `/usr/bin/chromium`.
+
 | Folder | What is inside |
 | --- | --- |
 | `app/` | The pages, layout and global styles |

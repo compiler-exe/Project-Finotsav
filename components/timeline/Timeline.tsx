@@ -34,6 +34,7 @@ export function Timeline() {
           image={tradingFloor}
           imageClassName="opacity-35"
           tintClassName="opacity-28"
+          preload
         />
       </div>
       <ScreenEffects />

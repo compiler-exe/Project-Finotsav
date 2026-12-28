@@ -86,7 +86,7 @@ export function Lightbox({ index, onChange, onClose }: LightboxProps) {
       */}
       <figure className="relative flex w-[min(92vw,1100px)] flex-col gap-3 [--room:min(68svh,100svh-160px)] sideways:[--room:calc(100svh-24px)]">
         <div className="pointer-events-none z-1 flex items-center justify-between gap-6 sideways:absolute sideways:inset-x-0 sideways:top-0 sideways:items-start [&_button]:pointer-events-auto">
-          <span className="sideways:max-w-[100px] text-[18px] font-bold text-lime md:text-[22px]">
+          <span className="text-[18px] font-bold text-lime md:text-[22px] sideways:max-w-[100px] sideways:text-[15px]">
             {tag}
           </span>
           <IconButton label="Close" path="M5 5l14 14M19 5L5 19" onClick={onClose} />
