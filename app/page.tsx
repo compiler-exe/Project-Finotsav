@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FestDetails } from "@/components/home/FestDetails";
 import { Landing } from "@/components/home/Landing";
 import { Opening } from "@/components/home/Opening";
 
@@ -11,6 +12,7 @@ export default function HomePage() {
     <>
       <Opening />
       <Landing />
+      <FestDetails />
     </>
   );
 }

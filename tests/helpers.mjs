@@ -34,10 +34,11 @@ after(() => browser?.close());
  * failed request during the test fails it too.
  * - `at` is the address to open first, `device` one of the sizes above
  * - `opening: true` lets the opening animation play
+ * - `expectsProblems: true` for a test that breaks something on purpose
  * - anything else is a Playwright context option
  */
 export const visit =
-  ({ at, device = LAPTOP, opening = false, ...options }, body) =>
+  ({ at, device = LAPTOP, opening = false, expectsProblems = false, ...options }, body) =>
   async () => {
     browser ??= await chromium.launch({ executablePath: CHROMIUM });
     const context = await browser.newContext({ baseURL: BASE_URL, ...device, ...options });
@@ -48,7 +49,7 @@ export const visit =
     try {
       if (at) await page.goto(at);
       await body(page, { context });
-      assert.deepEqual(problems, [], "errors in the console or failed requests");
+      if (!expectsProblems) assert.deepEqual(problems, [], "errors in the console or failed requests");
     } finally {
       await context.close();
     }

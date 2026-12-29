@@ -3,6 +3,7 @@ import { Chakra_Petch, Unbounded } from "next/font/google";
 import localFont from "next/font/local";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SITE_URL } from "@/content/site";
 import "./globals.css";
 
 const unbounded = Unbounded({
@@ -30,9 +31,17 @@ const chakraPetch = Chakra_Petch({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: "Finotsav 4.0", template: "%s | Finotsav 4.0" },
-  // No icon has been designed yet; this stops browsers requesting a missing one.
-  icons: { icon: "data:," },
+  // "./" is the address of the page itself, on every page.
+  alternates: { canonical: "./" },
+  openGraph: {
+    type: "website",
+    siteName: "Finotsav 4.0",
+    locale: "en_IN",
+    url: "./",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
