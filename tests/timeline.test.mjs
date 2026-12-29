@@ -1,7 +1,7 @@
 /** The run-up: a climb through the dates that can be watched again. */
 import assert from "node:assert/strict";
 import test from "node:test";
-import { bringIntoView, button, eventually, isInReach, link, mainHeading, PHONE, SIDEWAYS_PHONE, visit } from "./helpers.mjs";
+import { bringIntoView, button, eventually, isInReach, LAPTOP, link, mainHeading, PHONE, SIDEWAYS_PHONE, visit } from "./helpers.mjs";
 
 /** Much longer than the climb, for slow computers. */
 const CLIMB = 25_000;
@@ -70,6 +70,33 @@ for (const [name, device] of Object.entries({ phone: PHONE, "phone held sideways
     await assertAllDatesShown(page);
   }));
 }
+
+for (const [name, device] of Object.entries({ laptop: LAPTOP, phone: PHONE })) {
+  test(`one tap during the climb jumps to the finished chart on a ${name}`, visit({ at: "/timeline", device }, async (page) => {
+    const tap = (x, y) => (device.hasTouch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
+    const { width, height } = device.viewport;
+    const isFinished = () => page.locator("[data-run=finished]").count();
+    await waitUntilClimbing(page);
+    await tap(width / 2, height / 2);
+    // Far sooner than the climb would end by itself.
+    await eventually(isFinished, "the tap did not skip the climb", 1_000);
+    assert.equal(new URL(page.url()).pathname, "/timeline", "the tap pressed nothing else");
+    await assertAllDatesShown(page);
+
+    await again(page).click();
+    await waitUntilClimbing(page);
+    // Elsewhere, or the browser takes both taps for one double tap.
+    await tap(width / 2, height / 4);
+    await eventually(isFinished, "the tap did not skip the replay", 1_000);
+  }));
+}
+
+test("a double click on the replay button still plays the climb", visit({ at: "/timeline" }, async (page) => {
+  await waitUntilClimbing(page);
+  await page.mouse.click(600, 400);
+  await again(page).dblclick();
+  await waitUntilClimbing(page);
+}));
 
 test("a replay by keyboard keeps focus on the button", visit({ at: "/timeline" }, async (page) => {
   await waitUntilClimbing(page);

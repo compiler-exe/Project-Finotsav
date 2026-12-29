@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  type MouseEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { isMotionPaused, useMotionPaused } from "../motionPause";
 import {
   cameraShots,
@@ -186,6 +192,13 @@ export function useRunUp() {
     play();
   };
 
+  /** A tap or click anywhere during the climb jumps to its end. */
+  const handleClick = (event: MouseEvent) => {
+    // The second half of a double click on the replay button is not a skip.
+    if (state !== "playing" || event.detail > 1) return;
+    cameraRef.current?.finish();
+  };
+
   useEffect(() => {
     const isMotionReduced = matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -227,5 +240,6 @@ export function useRunUp() {
     backdropRef,
     state: state === "still" && isPaused ? "finished" : state,
     replay,
+    handleClick,
   } as const;
 }

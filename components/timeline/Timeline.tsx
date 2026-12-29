@@ -16,14 +16,19 @@ const replayClasses: Record<RunState, string> = {
 };
 
 export function Timeline() {
-  const { sectionRef, chartRef, backdropRef, state, replay } = useRunUp();
+  const { sectionRef, chartRef, backdropRef, state, replay, handleClick } =
+    useRunUp();
   const isPlaying = state === "playing";
 
   return (
     <section
       ref={sectionRef}
       id="timeline"
-      className="relative isolate overflow-hidden min-h-svh bg-card pt-[12.6ch] pb-16 cramped:pt-[14.9ch] zoomed:pt-[20ch] lg:pt-[12.8ch] wide:pb-[30px]"
+      onClick={handleClick}
+      className={`relative isolate overflow-hidden min-h-svh bg-card pt-[12.6ch] pb-16 cramped:pt-[14.9ch] zoomed:pt-[20ch] lg:pt-[12.8ch] wide:pb-[30px] ${
+        // Phones would otherwise flash the whole page when it is tapped.
+        isPlaying ? "[-webkit-tap-highlight-color:transparent]" : ""
+      }`}
     >
       {/* The tint blends with this layer's own colour, so it needs one. */}
       <div

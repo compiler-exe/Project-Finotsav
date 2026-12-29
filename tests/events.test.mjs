@@ -103,7 +103,11 @@ test("without JavaScript the details are shown below each card", visit({ at: "/e
     const entry = card.getByText(/^(Unstop, by|On the spot,)/);
     const details = card.locator("dl");
     await eventually(async () => (await details.boundingBox()).y > (await entry.boundingBox()).y, "the two sides overlap");
-    assert.ok(await details.evaluate((element) => element.checkVisibility({ opacityProperty: true })));
+    // The cards fade in one after the other as the page opens.
+    await eventually(
+      () => details.evaluate((element) => element.checkVisibility({ opacityProperty: true })),
+      "the details stay hidden",
+    );
     assert.equal(await openButton(card).isVisible(), false, "no button that does nothing");
   }
 }));
