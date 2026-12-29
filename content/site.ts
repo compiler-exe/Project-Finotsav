@@ -12,3 +12,14 @@ export const sitePaths = [
   "/privacy",
   "/terms",
 ];
+
+export const socialLinks = [
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/financeclub.nitrourkela/",
+  },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/company/fianace-club-nit-rourkela",
+  },
+];

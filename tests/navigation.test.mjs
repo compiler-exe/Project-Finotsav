@@ -11,6 +11,10 @@ async function assertArrived(page, path) {
 }
 
 const MENU = { Events: "/events", Timeline: "/timeline", Gallery: "/gallery", "About us": "/about", Sponsors: "/sponsors" };
+const SOCIAL = {
+  Instagram: "https://www.instagram.com/financeclub.nitrourkela/",
+  LinkedIn: "https://www.linkedin.com/company/fianace-club-nit-rourkela",
+};
 const FOOTER = { "Privacy policy": "/privacy", "Terms of service": "/terms" };
 
 for (const [size, device] of Object.entries({ laptop: LAPTOP, phone: PHONE })) {
@@ -36,6 +40,12 @@ for (const [size, device] of Object.entries({ laptop: LAPTOP, phone: PHONE })) {
   }));
 }
 
+test("the footer links to the club's social media", visit({ at: "/" }, async (page) => {
+  for (const [name, address] of Object.entries(SOCIAL)) {
+    assert.equal(await link(page.getByRole("contentinfo"), name).getAttribute("href"), address);
+  }
+}));
+
 test("every link on every page leads somewhere that exists", visit({}, async (page) => {
   const targets = new Set();
   for (const { path } of PAGES) {
@@ -50,6 +60,8 @@ test("every link on every page leads somewhere that exists", visit({}, async (pa
       assert.match(target, /^tel:\+91\d{10}$/, "a phone number that can be called");
       continue;
     }
+    // Other people's sites turn robots away, so these are not opened.
+    if (Object.values(SOCIAL).includes(target)) continue;
     const url = new URL(target);
     assert.equal(url.origin, origin, `unexpected outside link ${target}`);
     const response = await fetch(target);
