@@ -98,7 +98,8 @@ test("the rest of a trackpad flick does not glide into the city", visit({ at: "/
       new Promise((done) => {
         let step = 0;
         let count = 0;
-        addEventListener("wheel", (event) => event.defaultPrevented || count++);
+        // The opening keeps every step to itself, so none may arrive here.
+        addEventListener("wheel", () => count++);
         const timer = setInterval(() => {
           const deltaY = 60 * Math.exp(-step / 14);
           document.querySelector("main").dispatchEvent(new WheelEvent("wheel", { deltaY, bubbles: true, cancelable: true }));

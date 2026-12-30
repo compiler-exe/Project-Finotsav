@@ -11,6 +11,7 @@ import {
 import { flushSync } from "react-dom";
 import type { FestEvent } from "@/content/home";
 import { inOrder } from "../home/order";
+import { ignoreRepeats } from "../ignoreRepeats";
 
 /** Matches the turn of `.flip-card-sides` in globals.css. */
 const TURN = { duration: 1000, easing: "cubic-bezier(0.5, 0, 0.3, 1)" };
@@ -122,10 +123,16 @@ export function EventCard({
             <br />
             {name[1]}
           </h2>
-          <p className="mt-2.5 text-[17px] leading-[1.35] text-soft">
+          <p
+            id={`${nameId}-summary`}
+            className="mt-2.5 text-[17px] leading-[1.35] text-soft"
+          >
             {summary}
           </p>
-          <dl className="mt-4 mb-6 flex flex-col gap-1.5 text-[17px] leading-[1.3]">
+          <dl
+            id={`${nameId}-details`}
+            className="mt-4 mb-6 flex flex-col gap-1.5 text-[17px] leading-[1.3]"
+          >
             {details.map(({ label, value }) => (
               <div key={label} className="flex flex-wrap gap-x-3">
                 <dt className={`w-[11.8ch] max-w-full text-[15px] leading-[1.47] font-bold uppercase ${accent}`}>
@@ -137,7 +144,8 @@ export function EventCard({
           </dl>
           <FileButton
             ref={closeRef}
-            describedBy={`${nameId}-back`}
+            // Focus lands here, past the details, so they are read out too.
+            describedBy={`${nameId}-back ${nameId}-summary ${nameId}-details`}
             className={`mt-auto text-ink hover:bg-paper focus-visible:outline-ink ${colour}`}
             onClick={() => turn(false)}
           >
@@ -173,14 +181,9 @@ const showTop = (card: HTMLElement | null) => {
   card.scrollIntoView({ behavior: isMotionReduced ? "instant" : "smooth" });
 };
 
-/** Holding Enter would otherwise turn the card over and over. */
-const ignoreRepeats = (event: KeyboardEvent) => {
-  if (event.repeat && event.key === "Enter") event.preventDefault();
-};
-
 type FileButtonProps = {
   children: string;
-  /** The id of the event's name, as every card has the same buttons. */
+  /** The ids of what tells it apart, as every card has the same buttons. */
   describedBy: string;
   className: string;
   onClick: () => void;

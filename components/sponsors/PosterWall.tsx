@@ -1,6 +1,7 @@
 import { type BoardTier, sponsorBoard, tierId } from "@/content/sponsors";
 import { GlitchText } from "../GlitchText";
 import { inOrder } from "../home/order";
+import { JumpLink } from "../JumpLink";
 import { ScreenEffects } from "../ScreenEffects";
 import { PosterChart } from "./PosterChart";
 import { PosterRoom } from "./PosterRoom";
@@ -101,7 +102,7 @@ function Poster({ tier, rank, accent, look }: PosterProps) {
   const size = rank === 0 ? "large" : rank < 3 ? "medium" : "small";
 
   return (
-    <a
+    <JumpLink
       href={`#${tierId(name)}`}
       style={inOrder(rank)}
       className={`terminal-screen poster flex min-w-0 flex-col cramped:col-span-6 ${accent} ${look}`}
@@ -130,7 +131,7 @@ function Poster({ tier, rank, accent, look }: PosterProps) {
           candles={size === "small" ? 10 : 18}
         />
       </span>
-    </a>
+    </JumpLink>
   );
 }
 

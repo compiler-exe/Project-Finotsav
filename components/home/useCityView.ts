@@ -180,7 +180,8 @@ export function useCityView() {
     let lastMove = 0;
 
     const handlePointerDown = (event: PointerEvent) => {
-      isTouch = event.pointerType === "touch";
+      // A pen scrolls the page like a finger does.
+      isTouch = event.pointerType !== "mouse";
       const isControl =
         event.target instanceof Element && event.target.closest("a, button");
       if (!event.isPrimary || event.button || isControl) return;

@@ -1,9 +1,10 @@
-# Checks every push the way a visitor would: builds the site and runs the
+# Checks every push to main and every pull request the way a visitor would: builds the site and runs the
 # tests in a real browser. A failed check shows as a red cross on GitHub.
 name: Test
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:

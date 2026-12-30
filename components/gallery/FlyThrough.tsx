@@ -136,17 +136,17 @@ export function FlyThrough({
           ref={dotsRef}
           className="absolute inset-x-0 bottom-[calc(100lvh-100svh+12px)] z-30 flex justify-center px-3"
         >
-          {gallerySlots.map((_, index) => (
+          {gallerySlots.map(({ tag, photo }, index) => (
             <button
               key={index}
               type="button"
-              aria-label={`Photo ${index + 1}`}
+              aria-label={`Photo ${index + 1}: ${photo?.alt ?? tag}`}
               aria-current={index === activeCard ? "true" : undefined}
               onClick={() => goToCard(index)}
               className="group grid h-11 max-w-11 flex-1 cursor-pointer place-items-center focus-visible:-outline-offset-4"
             >
-              <span className="relative block size-2.5 rounded-full bg-paper/55 transition-transform group-hover:scale-125 group-aria-[current]:scale-150">
-                <span className="absolute inset-0 rounded-full bg-lime opacity-0 transition-opacity group-aria-[current]:opacity-100" />
+              <span className="relative block size-2.5 rounded-full bg-paper/55 transition-transform forced-colors:bg-[ButtonText] group-hover:scale-125 group-aria-[current]:scale-150">
+                <span className="absolute inset-0 rounded-full bg-lime opacity-0 transition-opacity forced-colors:bg-[Highlight] group-aria-[current]:opacity-100" />
               </span>
             </button>
           ))}

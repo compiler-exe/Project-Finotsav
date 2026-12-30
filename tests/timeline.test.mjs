@@ -109,6 +109,20 @@ test("a replay by keyboard keeps focus on the button", visit({ at: "/timeline" }
   assert.ok(await again(page).evaluate((element) => element === document.activeElement));
 }));
 
+test("holding Enter on the replay button plays the climb once", visit({ at: "/timeline" }, async (page) => {
+  await waitUntilClimbing(page);
+  await page.mouse.click(600, 400);
+  await again(page).focus();
+  const changes = await page.locator("[data-run]").evaluateHandle((chart) => {
+    const seen = [];
+    new MutationObserver(() => seen.push(chart.dataset.run)).observe(chart, { attributeFilter: ["data-run"] });
+    return seen;
+  });
+  for (let count = 0; count < 8; count++) await page.keyboard.down("Enter");
+  await page.keyboard.up("Enter");
+  assert.deepEqual(await changes.jsonValue(), ["playing"]);
+}));
+
 test("with motion paused the finished chart is there at once", visit({ at: "/events" }, async (page) => {
   await button(page, "Pause motion").click();
   await link(page, "Timeline").click();

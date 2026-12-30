@@ -116,9 +116,11 @@ export function Opening() {
     };
 
     const handlePress = (event: PointerEvent) => {
+      skip();
+      // A right click opens a menu, which can swallow its release.
+      if (event.button) return;
       presses++;
       cover.setPointerCapture(event.pointerId);
-      skip();
     };
     const handleRelease = () => {
       setTimeout(() => {

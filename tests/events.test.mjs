@@ -8,6 +8,13 @@ const openButton = (card) => card.locator("button", { hasText: "OPEN FILE" });
 const closeButton = (card) => card.locator("button", { hasText: "CLOSE FILE" });
 const hasFocus = (locator) => locator.evaluate((element) => element === document.activeElement);
 
+/** The sides that face away are only closed off once the scripts run. */
+const visitEvents = (options, body) =>
+  visit({ at: "/events", ...options }, async (page) => {
+    await page.locator("main [inert]").nth(2).waitFor({ state: "attached" });
+    await body(page);
+  });
+
 async function assertOpen(card) {
   await eventually(() => canBePressed(closeButton(card)), "the back of the card is not showing");
   assert.equal(await isInReach(openButton(card)), false, "the front is still in reach");
@@ -32,7 +39,7 @@ for (const [name, options] of Object.entries({
   "on a phone": { device: PHONE },
   "with reduced motion": { reducedMotion: "reduce" },
 })) {
-  test(`each card opens and closes ${name}`, visit({ at: "/events", ...options }, async (page) => {
+  test(`each card opens and closes ${name}`, visitEvents(options, async (page) => {
     assert.equal(await cards(page).count(), 3);
     for (const card of await cards(page).all()) {
       await openButton(card).click();
@@ -46,7 +53,7 @@ for (const [name, options] of Object.entries({
   }));
 }
 
-test("Enter opens a card, Esc closes it", visit({ at: "/events" }, async (page) => {
+test("Enter opens a card, Esc closes it", visitEvents({}, async (page) => {
   const card = cards(page).first();
   await openButton(card).focus();
   await page.keyboard.press("Enter");
@@ -59,7 +66,7 @@ test("Enter opens a card, Esc closes it", visit({ at: "/events" }, async (page) 
   await assertClosed(card);
 }));
 
-test("Esc still closes a card after clicking on its words", visit({ at: "/events" }, async (page) => {
+test("Esc still closes a card after clicking on its words", visitEvents({}, async (page) => {
   const card = cards(page).nth(1);
   await openButton(card).click();
   await assertOpen(card);
@@ -68,7 +75,7 @@ test("Esc still closes a card after clicking on its words", visit({ at: "/events
   await assertClosed(card);
 }));
 
-test("holding Enter turns a card only once", visit({ at: "/events" }, async (page) => {
+test("holding Enter turns a card only once", visitEvents({}, async (page) => {
   const card = cards(page).first();
   await openButton(card).focus();
   for (let count = 0; count < 6; count++) await page.keyboard.down("Enter");
@@ -76,7 +83,17 @@ test("holding Enter turns a card only once", visit({ at: "/events" }, async (pag
   await assertOpen(card);
 }));
 
-test("Tab never lands on the side that faces away", visit({ at: "/events" }, async (page) => {
+test("CLOSE FILE is described by the details before it", visitEvents({}, async (page) => {
+  const card = cards(page).first();
+  await openButton(card).click();
+  await assertOpen(card);
+  const description = await closeButton(card).evaluate((element) =>
+    element.getAttribute("aria-describedby").split(" ").map((id) => document.getElementById(id).textContent).join(" "),
+  );
+  for (const part of ["Game Over?", "Strategy case competition", "Final results"]) assert.ok(description.includes(part), part);
+}));
+
+test("Tab never lands on the side that faces away", visitEvents({}, async (page) => {
   const [first, second, third] = await cards(page).all();
   await openButton(first).focus();
   await page.keyboard.press("Tab");
@@ -89,7 +106,7 @@ test("Tab never lands on the side that faces away", visit({ at: "/events" }, asy
   assert.ok(await hasFocus(closeButton(second)));
 }));
 
-test("cards open independently of each other", visit({ at: "/events" }, async (page) => {
+test("cards open independently of each other", visitEvents({}, async (page) => {
   const [first, second] = await cards(page).all();
   await openButton(first).click();
   await assertOpen(first);
@@ -112,7 +129,7 @@ test("without JavaScript the details are shown below each card", visit({ at: "/e
   }
 }));
 
-test("the event contacts can be called", visit({ at: "/events" }, async (page) => {
+test("the event contacts can be called", visitEvents({}, async (page) => {
   const phones = page.getByRole("main").getByRole("link", { name: /^\+91/ });
   assert.ok((await phones.count()) >= 2);
   for (const phone of await phones.all()) {
@@ -127,7 +144,7 @@ test("without JavaScript the details are there for everyone", visit({ at: "/even
   assert.equal(await page.getByText("Registration", { exact: true }).count(), 3);
 }));
 
-test("a card turned back halfway does not make the page jump", visit({ at: "/events", device: PHONE }, async (page) => {
+test("a card turned back halfway does not make the page jump", visitEvents({ device: PHONE }, async (page) => {
   const card = cards(page).first();
   await bringIntoView(openButton(card));
   const largestStep = await card.evaluate((element) => {

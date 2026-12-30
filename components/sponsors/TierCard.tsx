@@ -27,9 +27,11 @@ export function TierCard({ tier, rank }: TierCardProps) {
   return (
     <li
       id={tierId(name)}
+      // Its poster moves focus here.
+      tabIndex={-1}
       data-reveal="settle"
       style={inOrder(column)}
-      className={`tier-card scroll-mt-6 p-4 md:p-5 ${isTop ? "tier-card-top" : ""} ${card}`}
+      className={`tier-card scroll-mt-6 outline-none p-4 md:p-5 ${isTop ? "tier-card-top" : ""} ${card}`}
     >
       <div className="flex flex-wrap items-start justify-between gap-x-2 px-1.5 pt-1">
         <div>

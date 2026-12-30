@@ -83,6 +83,23 @@ test("Back and Forward return to the page before and after", visit({ at: "/" }, 
   await assertArrived(page, "/events");
 }));
 
+test("Back returns to the page after a jump to a place on it", visit({ at: "/sponsors" }, async (page) => {
+  const jumps = {
+    "a poster": () => page.getByRole("main").getByRole("link", { name: /^Gold/ }).press("Enter"),
+    "Skip to content": () => link(page, "Skip to content").press("Enter"),
+  };
+  for (const [name, jump] of Object.entries(jumps)) {
+    await jump();
+    await page.waitForURL(/\/sponsors#/);
+    await link(page.getByRole("banner"), "Events").click();
+    await assertArrived(page, "/events");
+    await page.goBack();
+    await page.getByRole("heading", { level: 1, name: headingOf("/sponsors") }).waitFor({ timeout: 5_000 }).catch(() => {
+      assert.fail(`Back after ${name} left the wrong page on screen`);
+    });
+  }
+}));
+
 test("the first Tab offers to skip the menu", visit({ at: "/events" }, async (page) => {
   await page.keyboard.press("Tab");
   const skip = link(page, "Skip to content");

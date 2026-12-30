@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ignoreRepeats } from "./ignoreRepeats";
 
 type CutActionProps = {
   children: string;
@@ -39,6 +40,7 @@ export function CutAction({
     <button
       type="button"
       onClick={onClick}
+      onKeyDown={ignoreRepeats}
       className={`cursor-pointer ${outerClasses[variant]}`}
     >
       {label}

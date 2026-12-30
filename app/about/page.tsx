@@ -61,19 +61,22 @@ function WhoWeAre() {
 
 function WhatWeDo() {
   return (
-    <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-[repeat(auto-fit,minmax(min(100%,15em),1fr))]">
-      {activities.map(({ title, text }) => (
-        <li
-          key={title}
-          className="hover-card flex flex-col gap-3 bg-card px-[26px] enlarged:px-4 pt-7 pb-8"
-        >
-          <h3 className="text-[24px] enlarged:text-[6vw] font-bold text-lime md:text-[26px]">
-            {title}
-          </h3>
-          <p className="text-[18px] leading-[1.45] md:text-[20px]">{text}</p>
-        </li>
-      ))}
-    </ul>
+    <section>
+      <h2 className="sr-only">What we do</h2>
+      <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 enlarged-tablet:grid-cols-1 xl:grid-cols-[repeat(auto-fit,minmax(min(100%,15em),1fr))]">
+        {activities.map(({ title, text }) => (
+          <li
+            key={title}
+            className="hover-card flex flex-col gap-3 bg-card px-[26px] enlarged:px-4 pt-7 pb-8"
+          >
+            <h3 className="text-[24px] enlarged:text-[6vw] font-bold text-lime md:text-[26px]">
+              {title}
+            </h3>
+            <p className="text-[18px] leading-[1.45] md:text-[20px]">{text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -83,7 +86,7 @@ function Vision() {
       <h2 className="text-[20px] font-bold text-lilac md:text-[22px]">
         Our vision
       </h2>
-      <p className="max-w-[1100px] font-heading text-[min(26px,7.8vw)] min-[300px]:cramped:text-[5.6vw] enlarged:text-[4.3vw] leading-[1.2] font-extrabold md:text-[40px]">
+      <p className="max-w-[1100px] font-heading text-[min(26px,7.8vw)] min-[300px]:cramped:text-[5.6vw] enlarged:text-[4.3vw] leading-[1.2] font-extrabold md:text-[40px] enlarged-tablet:text-[4.3vw]">
         Empowering financial literacy, one step at a time.
       </p>
     </section>

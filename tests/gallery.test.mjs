@@ -7,7 +7,7 @@ const COUNT = 10;
 const still = { reducedMotion: "reduce" };
 
 const photos = (page) => page.getByRole("main").getByRole("listitem").getByRole("button");
-const dot = (page, number) => button(page, `Photo ${number}`);
+const dot = (page, number) => page.getByRole("button", { name: new RegExp(`^Photo ${number}: `) });
 const viewer = (page) => page.getByRole("dialog");
 const viewedPhoto = (page) => viewer(page).getByRole("img").getAttribute("alt");
 const hasFocus = (locator) => locator.evaluate((element) => element === document.activeElement);
@@ -107,7 +107,7 @@ test("a photo opens large, moves on and closes where it left off", visit({ at: "
   const all = await allPhotos(page);
   await dot(page, 3).click();
   await waitUntilAt(page, 3, all[2]);
-  await page.getByRole("main").getByRole("button", { name: all[2] }).click();
+  await page.getByRole("listitem").getByRole("button", { name: all[2] }).click();
   await viewer(page).waitFor();
   assert.equal(await viewedPhoto(page), all[2]);
   await button(viewer(page), "Next photo").click();

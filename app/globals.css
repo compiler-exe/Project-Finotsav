@@ -139,12 +139,6 @@ body {
   padding-inline: var(--page-gutter);
 }
 
-/* Starts level with page-width content but runs to the edges of the screen.
-   Needs a full-width @container parent. */
-@utility page-bleed {
-  padding-inline: max(var(--page-gutter), calc(50cqw - 720px + var(--page-gutter)));
-}
-
 /* The clipped bottom-right corner used on buttons, cards and highlights. */
 @utility cut-corner-* {
   --cut: --value([length]);

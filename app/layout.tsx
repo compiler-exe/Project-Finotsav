@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Chakra_Petch, Unbounded } from "next/font/google";
 import localFont from "next/font/local";
+import { JumpLink } from "@/components/JumpLink";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SITE_URL } from "@/content/site";
@@ -51,12 +52,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${unbounded.variable} ${unboundedRupee.variable} ${chakraPetch.variable} antialiased`}
     >
       <body className="relative flex min-h-dvh flex-col">
-        <a
+        <JumpLink
           href="#content"
           className="fixed top-2 left-2 z-50 bg-lime px-5 py-3 text-[18px] font-bold text-ink not-focus:sr-only"
         >
           Skip to content
-        </a>
+        </JumpLink>
         <SiteHeader />
         <main
           id="content"

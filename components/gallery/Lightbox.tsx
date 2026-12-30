@@ -83,8 +83,9 @@ export function Lightbox({ index, onChange, onClose }: LightboxProps) {
       {/*
         One size for every photo, so the buttons stay under the finger. On a
         phone held sideways they sit beside the photo, which gets the height.
+        Zoomed in, the photo keeps a readable size and the viewer scrolls.
       */}
-      <figure className="relative flex w-[min(92vw,1100px)] flex-col gap-3 [--room:min(68svh,100svh-160px)] sideways:[--room:calc(100svh-24px)]">
+      <figure className="relative flex w-[min(92vw,1100px)] flex-col gap-3 [--room:max(min(68svh,100svh-160px),min(45vw,200px))] sideways:[--room:calc(100svh-24px)]">
         <div className="pointer-events-none z-1 flex items-center justify-between gap-6 sideways:absolute sideways:inset-x-0 sideways:top-0 sideways:items-start [&_button]:pointer-events-auto">
           <span className="text-[18px] font-bold text-lime md:text-[22px] sideways:max-w-[100px] sideways:text-[15px]">
             {tag}

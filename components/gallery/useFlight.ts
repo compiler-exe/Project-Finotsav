@@ -164,6 +164,8 @@ export function useFlight(
     return () => {
       cancelAnimationFrame(frame);
       clearTimeout(idleTimer);
+      // The page is kept after leaving, but the jump under way is over.
+      headingTo.current = null;
       observer.disconnect();
       window.removeEventListener("scroll", handleScroll);
     };
