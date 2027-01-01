@@ -75,6 +75,7 @@ for (const [name, skip] of Object.entries(SKIPS)) {
 
 test("a tap skips the opening without pressing the link below it", visit({ at: "/", device: PHONE, opening: true }, async (page) => {
   await waitUntilPlaying(page);
+  await page.getByText("Tap to skip").waitFor();
   const box = await events(page).boundingBox();
   await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
   await waitUntilOpen(page, SKIP_LENGTH);

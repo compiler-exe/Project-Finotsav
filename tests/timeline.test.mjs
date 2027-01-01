@@ -77,9 +77,12 @@ for (const [name, device] of Object.entries({ laptop: LAPTOP, phone: PHONE })) {
     const { width, height } = device.viewport;
     const isFinished = () => page.locator("[data-run=finished]").count();
     await waitUntilClimbing(page);
+    const hint = page.getByText(device.hasTouch ? "Tap to skip" : "Click to skip");
+    await hint.waitFor();
     await tap(width / 2, height / 2);
     // Far sooner than the climb would end by itself.
     await eventually(isFinished, "the tap did not skip the climb", 1_000);
+    assert.equal(await hint.count(), 0, "the hint is gone");
     assert.equal(new URL(page.url()).pathname, "/timeline", "the tap pressed nothing else");
     await assertAllDatesShown(page);
 

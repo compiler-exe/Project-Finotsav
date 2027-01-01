@@ -12,7 +12,13 @@ export function LastEdition() {
       </h2>
       <dl className="flex flex-wrap items-end gap-x-12 gap-y-6 lg:gap-x-20">
         {lastEdition.numbers.map(({ amount, label }, index) => (
-          <div key={label} className="flex max-w-full flex-col-reverse">
+          <div
+            key={label}
+            className={`flex max-w-full flex-col-reverse ${
+              // Else the last number drops to a row of its own.
+              index ? "" : "max-[554px]:basis-full"
+            }`}
+          >
             <dt className="text-[20px] font-bold md:text-[26px]">{label}</dt>
             <dd
               className={`font-heading leading-[1.1] font-extrabold ${

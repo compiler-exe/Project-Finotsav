@@ -12,7 +12,7 @@ export default function PrivacyPage() {
     <LegalPage
       title={title}
       intro={intro}
-      lastUpdated="27 December 2026"
+      lastUpdated="30 December 2026"
       sections={privacySections}
     />
   );

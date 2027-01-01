@@ -11,7 +11,7 @@ export const privacySections: LegalSection[] = [
   },
   {
     heading: "If you contact us",
-    text: "If you call, message or email us, we receive the details you choose to share. We use them only to reply to you and to help with Finotsav. We do not sell them or use them for advertising.",
+    text: "If you call or message us, we receive the details you choose to share. We use them only to reply to you and to help with Finotsav. We do not sell them or use them for advertising.",
   },
   {
     heading: "Cookies and browser storage",
@@ -19,7 +19,7 @@ export const privacySections: LegalSection[] = [
   },
   {
     heading: "Services that help us run the site",
-    text: "We use other companies to host the website and deliver its images and fonts. They receive technical details, such as your IP address, when your browser loads a page. They may process this outside India.",
+    text: "We use another company, Vercel, to host the website. It receives technical details, such as your IP address, when your browser loads a page. It may process this outside India.",
   },
   {
     heading: "Registration and other websites",

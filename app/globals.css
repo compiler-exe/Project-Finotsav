@@ -218,6 +218,21 @@ body {
   }
 }
 
+.skip-hint {
+  animation: skip-hint 400ms 1s backwards;
+
+  /* The page is on its way: nothing left to skip. */
+  .opening:is([data-revealed], [data-skipped]) & {
+    visibility: hidden;
+  }
+}
+
+@keyframes skip-hint {
+  from {
+    opacity: 0;
+  }
+}
+
 /* A member's name arrives as their photo settles. */
 .member-name {
   animation: slide 500ms cubic-bezier(0.2, 0.8, 0.2, 1);

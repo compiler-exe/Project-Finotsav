@@ -3,6 +3,7 @@
 import tradingFloor from "@/public/images/home/trading-floor.png";
 import { CutAction } from "../CutAction";
 import { ScreenEffects } from "../ScreenEffects";
+import { SkipHint } from "../SkipHint";
 import { SectionHeading } from "../home/SectionHeading";
 import { TintedArt } from "../TintedArt";
 import { RunUp } from "./RunUp";
@@ -43,6 +44,7 @@ export function Timeline() {
         />
       </div>
       <ScreenEffects />
+      {isPlaying && <SkipHint />}
       <div
         className={`page-width relative ${
           isPlaying ? "in-data-tight:overflow-y-clip" : ""

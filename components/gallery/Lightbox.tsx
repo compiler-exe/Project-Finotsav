@@ -109,8 +109,12 @@ export function Lightbox({ index, onChange, onClose }: LightboxProps) {
             src={photo.image}
             alt={photo.alt}
             sizes="(min-width: 1200px) 1100px, 92vw"
-            style={{ width: `min(100%, var(--room) * ${width / height})` }}
-            className="h-auto"
+            style={{
+              width: `min(100%, var(--room) * ${width / height})`,
+              aspectRatio: `${width} / ${height}`,
+            }}
+            // The colour holds the photo's place while it loads.
+            className="h-auto bg-card"
           />
         </div>
         <p aria-live="polite" className="sr-only">

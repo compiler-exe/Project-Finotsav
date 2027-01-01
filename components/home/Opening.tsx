@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { InlineScript } from "../InlineScript";
 import { isMotionPaused, PAUSED, STORAGE_KEY } from "../motionPause";
+import { SkipHint } from "../SkipHint";
 import { setCityCovered } from "./cityCover";
 import { playMarketOpen } from "./marketOpen";
 
@@ -173,6 +174,7 @@ export function Opening() {
         className="opening fixed inset-0 z-60 touch-none"
       >
         <canvas ref={canvasRef} className="size-full font-heading" />
+        <SkipHint />
       </div>
       <InlineScript code={coverCode} />
     </>
